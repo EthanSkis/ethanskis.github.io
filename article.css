@@ -96,6 +96,8 @@ article a{color:var(--ink)}
 }
 .fig svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;overflow:visible}
 .fig svg text{font-family:"Instrument Sans",ui-sans-serif,sans-serif}
+.fig.shot{padding:22px}
+.fig.shot img{display:block;width:100%;height:auto}
 .figcap{
   margin-top:12px;
   font-size:13px;color:var(--faint);line-height:1.5;max-width:52ch;

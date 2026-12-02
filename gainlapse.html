@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gainlapse · Ethan Gardner</title>
+<meta name="description" content="How I designed and built gainlapse.com, the landing page for an iPhone app that turns one gym photo a week into a timelapse.">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="canonical" href="https://ethgrd.com/gainlapse.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ethgrd.com/gainlapse.html">
+<meta property="og:site_name" content="Ethan Gardner">
+<meta property="og:title" content="Gainlapse · Ethan Gardner">
+<meta property="og:description" content="How I designed and built gainlapse.com, the landing page for an iPhone app that turns one gym photo a week into a timelapse.">
+<meta property="og:image" content="https://ethgrd.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 27 L11 7 L17 20 L22 10 L30 27 Z' fill='%23201d18'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 L11 7 L17 20 L22 10 L30 27 Z" fill="currentColor"/></svg>
+      Ethan Gardner
+    </a>
+    <a class="ext" href="https://gainlapse.com">gainlapse.com</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Project 02 · App landing page</div>
+    <div class="title-row">
+      <img class="square" src="assets/gainlapse.png" alt="Gainlapse app icon" width="56" height="56">
+      <h1>Gainlapse</h1>
+    </div>
+    <p class="dek">One photo a week. A timelapse of every gain.</p>
+  </div>
+
+  <article>
+    <p>Gainlapse is an iPhone app for people who lift. You take one lined-up photo a week and the app stacks them into a timelapse, so progress you can't see in the mirror becomes obvious. I designed and built <a href="https://gainlapse.com">gainlapse.com</a>, the site that sells it. The site has one job: get someone from a link to the App Store before they lose interest.</p>
+
+    <section class="sec">
+      <div class="num">01</div>
+      <h2>Loud on purpose</h2>
+      <p>Most visitors land here from a phone, mid-scroll, and give it about two seconds. So the look is built to be recognized that fast: one orange, one near-black, and one heavy condensed typeface set in capitals. The name fills the screen, the tagline says what the app does in nine words, and the download button sits right under it. It's the opposite of how this site looks, and that's the point. The design should fit the business, not the designer.</p>
+      <div class="fig shot">
+        <img src="assets/gainlapse-home.jpg" alt="The gainlapse.com homepage: the name in huge black capitals on an orange background, a barbell graphic, the tagline, an App Store button, and a phone showing the app" width="1200" height="697" loading="lazy">
+      </div>
+      <p class="figcap">The live homepage. The example photos on the site are AI-generated, and the site says so in the footer.</p>
+    </section>
+
+    <section class="sec">
+      <div class="num">02</div>
+      <h2>The barbell is the logo</h2>
+      <p>In the app, every week with a photo loads another plate on a bar, and a missed week never takes one away. That bar is the whole brand. It's the app icon, it's the graphic under the headline, and it shows up again halfway down the page to explain the streak. The plates slide on one at a time when the page loads, drawn in code instead of shipped as an image, so the animation costs nothing in load time.</p>
+      <div class="fig">
+        <svg viewBox="0 0 560 250" role="img" aria-label="A barbell with six plates loaded, one per week, and a dashed outline where next week's plate will go">
+          <g transform="translate(45,14)">
+            <rect x="0" y="90" width="470" height="20" rx="10" fill="#A8A290"/>
+            <rect x="24" y="0" width="44" height="200" rx="10" fill="#26231E"/>
+            <rect x="76" y="0" width="44" height="200" rx="10" fill="#26231E"/>
+            <rect x="128" y="16" width="44" height="168" rx="10" fill="#26231E"/>
+            <rect x="180" y="16" width="44" height="168" rx="10" fill="#26231E"/>
+            <rect x="232" y="30" width="44" height="140" rx="10" fill="#26231E"/>
+            <rect x="284" y="30" width="44" height="140" rx="10" fill="#26231E"/>
+            <rect x="338" y="44" width="40" height="112" rx="9" fill="#EBE9E1" stroke="#57534A" stroke-width="2" stroke-dasharray="7 6"/>
+          </g>
+          <text x="221" y="240" text-anchor="middle" font-size="12" fill="#8B867B">Six weeks, six plates</text>
+          <text x="403" y="240" text-anchor="middle" font-size="12" fill="#8B867B">Next week</text>
+        </svg>
+      </div>
+      <p class="figcap">The streak graphic from the site, redrawn. One idea, used everywhere, is what makes a small brand look like a real one.</p>
+    </section>
+
+    <section class="sec">
+      <div class="num">03</div>
+      <h2>Every stop has the button</h2>
+      <p>The page runs in the order a skeptical person asks questions. What is it, why would I want it, what does it do, is it private, what does it cost. The download button is at the top, again right after the prices, and once more at the bottom, so wherever someone decides they're in, it's within reach. Pricing is spelled out on the page too, free plan and renewal terms included, because nobody likes finding that out after the install.</p>
+      <div class="fig">
+        <svg viewBox="0 0 560 190" role="img" aria-label="The six sections of the page in order: top, why, streak, privacy, pricing, and start. The top, pricing, and start sections each carry the download button.">
+          <line x1="20" y1="72" x2="540" y2="72" stroke="#B4AE9F" stroke-dasharray="4 5"/>
+          <g font-size="13" text-anchor="middle">
+            <rect x="14" y="44" width="80" height="56" fill="#DCD2B8"/>
+            <path d="M14 44 l11 0 0 3 -8 0 0 8 -3 0 z M94 44 l-11 0 0 3 8 0 0 8 3 0 z M14 100 l11 0 0 -3 -8 0 0 -8 -3 0 z M94 100 l-11 0 0 -3 8 0 0 -8 3 0 z" fill="#4E4A41"/>
+            <text x="54" y="77" fill="#33302A">Top</text>
+            <rect x="104" y="44" width="80" height="56" fill="#F7F5EE"/>
+            <text x="144" y="77" fill="#201D18">Why</text>
+            <rect x="194" y="44" width="80" height="56" fill="#F7F5EE"/>
+            <text x="234" y="77" fill="#201D18">Streak</text>
+            <rect x="284" y="44" width="80" height="56" fill="#F7F5EE"/>
+            <text x="324" y="77" fill="#201D18">Privacy</text>
+            <rect x="374" y="44" width="80" height="56" fill="#DCD2B8"/>
+            <path d="M374 44 l11 0 0 3 -8 0 0 8 -3 0 z M454 44 l-11 0 0 3 8 0 0 8 3 0 z M374 100 l11 0 0 -3 -8 0 0 -8 -3 0 z M454 100 l-11 0 0 -3 8 0 0 -8 3 0 z" fill="#4E4A41"/>
+            <text x="414" y="77" fill="#33302A">Pricing</text>
+            <rect x="464" y="44" width="80" height="56" fill="#DCD2B8"/>
+            <path d="M464 44 l11 0 0 3 -8 0 0 8 -3 0 z M544 44 l-11 0 0 3 8 0 0 8 3 0 z M464 100 l11 0 0 -3 -8 0 0 -8 -3 0 z M544 100 l-11 0 0 -3 8 0 0 -8 3 0 z" fill="#4E4A41"/>
+            <text x="504" y="77" fill="#33302A">Start</text>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#8B867B">
+            <text x="54" y="26">01</text><text x="144" y="26">02</text><text x="234" y="26">03</text>
+            <text x="324" y="26">04</text><text x="414" y="26">05</text><text x="504" y="26">06</text>
+          </g>
+          <g stroke="#57534A" fill="none">
+            <line x1="54" y1="104" x2="54" y2="132"/><line x1="414" y1="104" x2="414" y2="132"/><line x1="504" y1="104" x2="504" y2="132"/>
+          </g>
+          <g font-size="12" text-anchor="middle" fill="#57534A">
+            <text x="54" y="150">Download</text><text x="414" y="150">Download</text><text x="504" y="150">Download</text>
+          </g>
+        </svg>
+      </div>
+      <p class="figcap">Six sections, three download buttons. The shaded ones carry the App Store button.</p>
+    </section>
+
+    <section class="sec">
+      <div class="num">04</div>
+      <h2>Nothing in it to break</h2>
+      <p>The site is plain HTML and a single stylesheet. No page builder, no plugins, no tracking scripts, no cookie banner. The whole homepage is 9 files and about 600 KB, and most of that is the four app screenshots, three of which don't load until you scroll to them. That's why it's quick on a weak signal, and why there's nothing to update or get hacked later. The unglamorous parts are done too: a privacy policy, a support page, a proper "page not found" page, and a preview image for when the link gets shared.</p>
+      <div class="fig">
+        <svg viewBox="0 0 560 150" role="img" aria-label="What the homepage weighs: about 485 KB of screenshots, 90 KB for the typeface, and about 35 KB for all the code and the button graphic">
+          <rect x="20" y="52" width="413" height="44" fill="#F7F5EE"/>
+          <rect x="435" y="52" width="76" height="44" fill="#DCD2B8"/>
+          <rect x="513" y="52" width="27" height="44" fill="#4E4A41"/>
+          <g font-size="15" font-weight="600" fill="#201D18">
+            <text x="20" y="38">485 KB</text>
+            <text x="435" y="38">90</text>
+            <text x="540" y="38" text-anchor="end">35</text>
+          </g>
+          <g font-size="12" fill="#8B867B">
+            <text x="20" y="118">Four app screenshots</text>
+            <text x="435" y="118">Typeface</text>
+            <text x="540" y="134" text-anchor="end">All the code</text>
+          </g>
+        </svg>
+      </div>
+      <p class="figcap">Measured on the live site. The code that makes the page work is the smallest piece of it.</p>
+    </section>
+  </article>
+
+  <nav class="pager">
+    <a href="detailvalley.html"><span class="sub">Previous</span>← Detail Valley</a>
+    <a href="/" style="text-align:right"><span class="sub">Back</span>All projects</a>
+  </nav>
+
+  <footer>
+    <span class="fbrand">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 L11 7 L17 20 L22 10 L30 27 Z" fill="currentColor"/></svg>
+      Ethan Gardner
+    </span>
+    <span>McCall, Idaho</span>
+  </footer>
+
+</main>
+
+</body>
+</html>
