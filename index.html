@@ -21,429 +21,239 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 27 L11 7 L17 20 L22 10 L30 27 Z' fill='%234f7f1f'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
 :root{
   --bg:#ffffff;
-  --alt:#f9f9f8;
+  --alt:#f7f7f5;
   --ink:#111110;
-  --body:#646462;
-  --hair:rgba(0,0,0,.09);
-  --green:#7ab833;       /* dots, bars, graphics */
-  --accent:#4f7f1f;      /* buttons: dark enough for white text */
-  --deep:#456f1a;        /* small green text */
+  --body:#5e5e5b;
+  --hair:rgba(0,0,0,.1);
+  --accent:#4f7f1f;
   --soft:#e8f3d7;
-  --warn:#a85a05;
-  --warn-soft:#fdf1d9;
-  --shadow:0 1px 3px rgba(0,0,0,.06);
-  --shadow-lg:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.04);
-  --sans:"Geist",system-ui,sans-serif;
-  --mono:"Geist Mono",ui-monospace,monospace;
-  --serif:"Fraunces",Georgia,serif;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
 }
 
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{
   background:var(--bg);color:var(--body);
-  font-family:var(--sans);font-size:16px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  overflow-x:clip;
+  font-family:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
-::selection{background:var(--soft);color:var(--ink)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.wrap{width:100%;max-width:1128px;margin:0 auto;padding:0 24px}
-
-/* ---------- shared type ---------- */
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--deep)}
-.mono{font-family:var(--mono);font-size:12px}
-h1,h2,h3{font-family:var(--serif);font-weight:300;color:var(--ink);text-wrap:balance}
-h2{font-size:clamp(33px,3.8vw,46px);line-height:1.06;letter-spacing:-.012em;margin-top:12px}
-em{font-style:italic}
-.lead{margin-top:20px;max-width:46ch}
-.center{text-align:center;max-width:680px;margin:0 auto}
-.center .lead{margin-inline:auto}
+.wrap{width:100%;max-width:1088px;margin:0 auto;padding:0 24px}
+h1,h2,h3{color:var(--ink);font-weight:600;text-wrap:balance}
+h2{font-size:clamp(29px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em}
+.lead{margin-top:16px;max-width:54ch}
+.section{padding:96px 0}
+.section.alt{background:var(--alt)}
+@media(max-width:760px){.section{padding:68px 0}}
 
 /* ---------- buttons ---------- */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  height:46px;padding:0 22px;border-radius:999px;white-space:nowrap;
-  font-family:var(--sans);font-size:15px;font-weight:500;text-decoration:none;
-  border:1px solid var(--accent);background:var(--accent);color:#fff;
-  transition:background-color .15s,border-color .15s,color .15s;
+  display:inline-flex;align-items:center;justify-content:center;
+  height:50px;padding:0 26px;border-radius:999px;white-space:nowrap;
+  background:var(--accent);color:#fff;font-size:16px;font-weight:500;text-decoration:none;
+  transition:background-color .15s;
 }
-.btn:hover{background:#3d6317;border-color:#3d6317}
-.btn.sm{height:36px;padding:0 15px;font-size:14px}
-.btn.line{background:#fff;color:var(--ink);border-color:var(--hair)}
-.btn.line:hover{background:var(--alt)}
-.btn.ghost{background:none;border-color:transparent;color:var(--ink)}
-.btn.ghost:hover{color:var(--deep)}
+.btn:hover{background:#3d6317}
+.plain{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:border-color .15s}
+.plain:hover{border-color:var(--ink)}
 
-/* ---------- live dot ---------- */
-.dot{position:relative;display:inline-block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--green)}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--green);opacity:.6;animation:ping 1.4s cubic-bezier(0,0,.2,1) infinite}
-@keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
-
-/* ---------- nav ---------- */
-.nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:background-color .2s,border-color .2s}
-.nav.on{background:rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--hair)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-.brand svg{width:22px;height:22px;color:var(--accent);flex:none}
-.links{display:flex;gap:28px}
-.links a{font-family:var(--mono);font-size:13px;color:var(--body);text-decoration:none;transition:color .15s}
-.links a:hover{color:var(--ink)}
-.side{display:flex;align-items:center;gap:6px}
-@media(max-width:900px){.links{display:none}}
-@media(max-width:560px){.side .btn:not(.tel){display:none}.side .tel{background:#fff;border-color:var(--hair)}}
+/* ---------- header ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--ink);text-decoration:none;font-size:18px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.brand svg{width:21px;height:21px;color:var(--accent);flex:none}
+.nav a:not(.brand){font-size:15px;font-weight:500;color:var(--body);text-decoration:none;white-space:nowrap}
+.nav a:not(.brand):hover,.nav a.call{color:var(--ink)}
+@media(max-width:640px){.nav a.sec-link{display:none}}
 
 /* ---------- hero ---------- */
-.hero{padding:148px 0 72px;text-align:center}
-.pill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:var(--soft);color:var(--deep);padding:5px 13px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-h1{font-size:clamp(42px,6.3vw,82px);line-height:1.03;letter-spacing:-.018em;max-width:940px;margin:26px auto 0}
-.hero .lead{font-size:18px;max-width:560px;margin:26px auto 0}
-.hero .lead strong{color:var(--ink);font-weight:500}
-.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:34px}
-@media(max-width:560px){.hero{padding-top:112px}.cta{flex-direction:column;align-items:stretch}}
+.hero{padding:84px 0 88px;text-align:center}
+h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-width:15ch;margin:0 auto}
+.hero .lead{font-size:19px;max-width:38em;margin:24px auto 0;text-wrap:balance}
+.hero .lead strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 26px;margin-top:32px}
+@media(max-width:640px){.hero{padding:52px 0 64px}.cta{flex-direction:column}.cta .btn{width:100%}}
 
-/* ---------- window chrome shared by the mockups ---------- */
-.win{overflow:hidden;border:1px solid var(--hair);border-radius:16px;background:#fff;box-shadow:var(--shadow-lg);text-align:left}
-.win-bar,.win-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--alt);padding:11px 18px;font-family:var(--mono);font-size:12px}
-.win-bar{border-bottom:1px solid var(--hair);min-height:49px}
-.win-foot{border-top:1px solid var(--hair)}
-.win-bar>span,.win-foot>span{display:inline-flex;align-items:center;gap:9px}
-.win-bar b{white-space:nowrap;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-
-/* ---------- hero mockup ---------- */
-.studio{margin-top:68px}
-.tabs{display:flex;gap:4px}
-.tabs button{padding:5px 11px;border-radius:7px;border:1px solid transparent;font-family:var(--mono);font-size:12px;color:var(--body);transition:.15s}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-pressed=true]{background:#fff;border-color:var(--hair);color:var(--ink)}
-.studio-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
-.canvas{position:relative;height:470px;overflow:hidden;padding:26px 26px 0;background:radial-gradient(circle,rgba(0,0,0,.075) 1px,transparent 1px) 0 0/20px 20px,#fcfcfb;border-right:1px solid var(--hair)}
-
-.site{--t:#7d2a1e;--b:#fff7ea;--i:#33150f;--s:#f2dfc3;height:100%;border:1px solid var(--hair);border-bottom:0;border-radius:11px 11px 0 0;overflow:hidden;background:#fff;box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
-.site[data-biz=lodge]{--t:#1d4a5c;--b:#eef4f3;--i:#12303c;--s:#d3e2e1}
-.site[data-biz=build]{--t:#b4520f;--b:#f4f2ee;--i:#24211d;--s:#dfdad0}
-.url{display:flex;align-items:center;gap:5px;flex:none;height:32px;padding:0 12px;border-bottom:1px solid var(--hair);background:#fff;font-family:var(--mono);font-size:11px}
-.url i{width:8px;height:8px;border-radius:50%;background:#e3e3e0}
+/* ---------- hero picture: a sketch turning into a homepage ---------- */
+.mock{position:relative;max-width:860px;margin:60px auto 0;padding-right:54px;text-align:left}
+.site,.phone{--t:#7d2a1e;--b:#fff4e2;--i:#33150f;--s:#f2dfc3}
+.mock[data-biz=lodge] :is(.site,.phone){--t:#1d4a5c;--b:#eaf2f1;--i:#12303c;--s:#d3e2e1}
+.mock[data-biz=build] :is(.site,.phone){--t:#a84c0d;--b:#f3f0ea;--i:#24211d;--s:#dfdad0}
+.site{height:470px;border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.url{display:flex;align-items:center;gap:6px;flex:none;height:36px;padding:0 14px;border-bottom:1px solid var(--hair);font-size:13px}
+.url i{width:9px;height:9px;border-radius:50%;background:#e0e0dc}
 .url span{margin-left:8px}
-.pg{flex:1;display:flex;flex-direction:column;background:#fff;transition:background-color .6s}
-.pg-hero{position:relative;flex:1;overflow:hidden;background:#f1f1ef}
-.art{position:absolute;inset:0;width:100%;height:100%;opacity:0;transform:scale(1.05);transition:opacity .7s,transform 1.2s cubic-bezier(.2,.8,.3,1)}
-.pg-copy{position:absolute;left:24px;top:24px;right:42%}
-.pg-copy small{display:block;font-size:12px;font-weight:600;letter-spacing:-.01em;color:var(--i)}
-.pg-copy strong{display:block;margin-top:12px;font-size:31px;line-height:1.04;letter-spacing:-.03em;font-weight:600;color:var(--i)}
-.site[data-biz=lodge] .pg-copy strong{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
-.pg-call{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:6px;background:var(--t);color:#fff;font-size:12px;font-weight:500}
-.tiles{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px}
-.tile{height:62px;border-radius:7px;padding:10px 11px;background:var(--b);font-size:12px;line-height:1.35;color:var(--i)}
+.pic{position:relative;flex:1;overflow:hidden;background:#f0f0ed}
+.art{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s}
+.copy{position:absolute;left:32px;top:30px;right:44%;color:var(--i)}
+.copy small{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.copy strong{display:block;margin-top:12px;font-size:40px;line-height:1.04;letter-spacing:-.035em;font-weight:600}
+.tap{display:inline-block;padding:10px 17px;border-radius:7px;background:var(--t);color:#fff;font-size:14px;font-weight:500;white-space:nowrap}
+.copy .tap{margin-top:18px}
+.tiles{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}
+.tile{border-radius:8px;padding:12px 15px;background:var(--b);font-size:14px;line-height:1.4;color:var(--i)}
 .tile b{display:block;font-weight:600}
-.tile.map{padding:0;overflow:hidden;background:var(--s)}
-.tile.map svg{display:block;width:100%;height:100%}
-
-/* each part starts as a grey skeleton and fills in at its stage */
-.p{transition:opacity .45s,transform .5s cubic-bezier(.2,.8,.3,1),background-color .45s,color .45s}
-.site[data-s="0"] .p1{color:transparent;background:#e3e3e0;border-radius:5px}
-.site[data-s="0"] .pg-copy strong.p1{background:linear-gradient(#e3e3e0 0 0) 0 0/92% 26px no-repeat,linear-gradient(#e3e3e0 0 0) 0 34px/64% 26px no-repeat}
-.site[data-s="0"] .pg-copy small.p1{width:86px}
-.site:not([data-s="0"]) .art.now{opacity:1;transform:none}
-.site:is([data-s="0"],[data-s="1"]) .p2{background:#f1f1ef;color:transparent}
-.site:is([data-s="0"],[data-s="1"],[data-s="2"]) .p3{opacity:0;transform:translateY(8px)}
-.site:is([data-s="0"],[data-s="1"],[data-s="2"]) .tile.map{background:#f1f1ef}
-
-.phone{position:absolute;right:46px;bottom:-22px;width:132px;height:256px;border:5px solid #161615;border-radius:23px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.2);transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .4s}
-.phone .scene{position:relative;height:150px;overflow:hidden}
-.phone .pg-copy{left:11px;top:14px;right:9px}
-.phone .pg-copy small{font-size:9px}
-.phone .pg-copy strong{font-size:16px;margin-top:5px}
-.phone .pg-call{display:block;margin:9px;padding:8px 0;text-align:center;font-size:11px}
-.phone .tile{height:auto;margin:0 9px;padding:7px 9px;font-size:10px}
-.canvas:not(:has(.site:is([data-s="4"],[data-s="5"]))) .phone{transform:translateY(290px);opacity:0}
-
-.found{position:absolute;left:46px;bottom:20px;display:flex;align-items:center;gap:11px;padding:11px 16px 11px 12px;border:1px solid var(--hair);border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);transition:transform .5s cubic-bezier(.2,.8,.3,1),opacity .35s}
-.found svg{width:28px;height:28px;flex:none}
-.found b{display:block;font-size:13px;line-height:1.3;font-weight:600;color:var(--ink)}
-.found small{font-family:var(--mono);font-size:11px}
-.canvas:not(:has(.site[data-s="5"])) .found{transform:translateY(16px);opacity:0}
-
-/* checklist beside it */
-.list{display:flex;flex-direction:column}
-.list-head{display:flex;justify-content:space-between;padding:13px 20px;border-bottom:1px solid var(--hair);font-family:var(--mono);font-size:12px}
-.list-head b{font-weight:500;color:var(--ink)}
-.list ul{list-style:none;flex:1;display:grid;grid-auto-rows:1fr}
-.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;align-content:center;gap:9px 12px;padding:12px 20px;border-bottom:1px solid var(--hair)}
-.list li:last-child{border-bottom:0}
-.list li>b{font-size:14px;font-weight:500;color:var(--ink)}
-.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.02em;background:var(--alt);color:var(--body);transition:background-color .3s,color .3s}
-.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.st.busy{background:var(--warn-soft);color:var(--warn)}
-.st.done{background:var(--soft);color:var(--deep)}
-.track{grid-column:1/-1;height:5px;border-radius:9px;background:#efefed;overflow:hidden}
-.track i{display:block;height:100%;width:0;border-radius:9px;background:#d99a2b}
-.track.busy i{width:88%;transition:width 1.3s ease-out}
-.track.done i{width:100%;background:var(--green);transition:width .3s,background-color .3s}
-@media(max-width:860px){
-  .studio{margin-top:48px}
-  .studio-grid{grid-template-columns:minmax(0,1fr)}
-  .canvas{height:400px;padding:16px 16px 0;border-right:0;border-bottom:1px solid var(--hair)}
-  .list li{padding:11px 18px}
+.phone{position:absolute;right:0;bottom:-26px;width:158px;height:316px;border:6px solid #161615;border-radius:27px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.2)}
+.phone .pic{height:192px}
+.phone .art{opacity:1}
+.phone .tap{display:block;margin:11px;text-align:center}
+.phone .tile{margin:0 11px;font-size:13px;padding:10px 12px}
+.site *,.phone *{transition:opacity .6s,background-color .6s,color .6s}
+/* sketch state */
+.mock.sketch :is(.copy small,.copy strong,.tap,.tile){color:transparent;background-color:#dededa}
+.mock.sketch :is(.copy small,.copy strong){border-radius:6px}
+.mock.sketch .copy small{width:120px}
+.mock.sketch .tile{background-color:#f0f0ed}
+.mock.sketch .art{opacity:0!important}
+.mock:not(.sketch) .site .art.now{opacity:1}
+.pick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:54px;font-size:15px}
+.pick button{height:40px;padding:0 16px;border-radius:999px;font-weight:500;transition:background-color .15s,color .15s}
+.pick button:hover{color:var(--ink)}
+.pick button[aria-pressed=true]{background:var(--soft);color:#35560f}
+.pick span{flex-basis:100%;text-align:center;font-size:14px}
+@media(max-width:640px){
+  .mock{margin-top:44px;padding-right:20px}
+  .site{height:372px}
+  .copy{left:16px;top:18px;right:49%}.copy small{font-size:13px}.copy strong{font-size:22px;margin-top:8px}
+  .copy .tap{margin-top:12px;padding:8px 10px;font-size:12px}
+  .tiles{grid-template-columns:minmax(0,1fr);width:62%;gap:7px;padding:10px}.tile{padding:7px 11px;font-size:13px}.tile.opt{display:none}
+  .phone{width:116px;height:232px;border-width:5px;border-radius:22px;bottom:-18px}.phone .pic{height:128px}.phone .tap{margin:8px;padding:8px 4px;font-size:12px}.phone .tile{margin:0 8px;padding:7px 9px}
+  .pick{margin-top:42px}
 }
-@media(max-width:560px){
-  .win-bar{padding:10px 14px}.studio .win-bar>span .hide{display:none}
-  .tabs{gap:0}.tabs button{padding:5px 7px}
-  .canvas{height:372px}
-  .pg-copy{left:16px;top:16px;right:50%}.pg-copy strong{font-size:21px;margin-top:8px}.pg-call{margin-top:11px;padding:7px 9px;font-size:11px;white-space:nowrap}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:52px;padding:7px 10px}
-  .phone{right:22px;width:108px;height:214px;bottom:-14px}.phone .scene{height:116px}.phone .pg-copy strong{font-size:14px}
-  .found{left:22px;bottom:14px;padding:9px 12px 9px 9px;gap:8px}.found small{display:none}
-  .win-foot{flex-wrap:wrap;gap:4px 14px}
-}
-
-/* ---------- ridge strip ---------- */
-.ridge{position:relative;border-block:1px solid var(--hair);background:var(--alt);padding:48px 0 0;overflow:hidden;text-align:center}
-.ridge p{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:0 24px}
-.ridge svg{display:block;width:100%;height:auto;margin-top:6px}
-.ridge .far{fill:none;stroke:rgba(0,0,0,.13);stroke-width:1.2}
-.ridge .near{fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linejoin:round}
-.ridge .fill{fill:#eef4e4}
-.ridge text{font-family:var(--sans);font-size:17px;font-weight:500;fill:var(--ink);text-anchor:middle}
-.ridge .pin{fill:var(--accent)}
-.ridge .halo{fill:var(--green);opacity:.5;transform-box:fill-box;transform-origin:center;animation:ping 2.2s cubic-bezier(0,0,.2,1) infinite}
-.ridge .halo.b{animation-delay:.5s}.ridge .halo.c{animation-delay:1s}
-.js .ridge path.near,.js .ridge path.far{stroke-dasharray:1;stroke-dashoffset:1}
-.js .ridge.in path.near{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s ease-out .1s}
-.js .ridge.in path.far{stroke-dashoffset:0;transition:stroke-dashoffset 2.8s ease-out}
-.js .ridge .town,.js .ridge .fill{opacity:0;transition:opacity .6s}
-.js .ridge.in .fill{opacity:1;transition-delay:1.4s}
-.js .ridge.in .town{opacity:1;transition-delay:calc(.5s + var(--n)*.5s)}
-@media(max-width:700px){.ridge svg{width:150%;margin-left:-25%}.ridge text{font-size:23px}}
-
-/* ---------- sections ---------- */
-.section{padding:116px 0}
-.section.alt{background:var(--alt)}
-.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;align-items:center}
-@media(max-width:860px){.section{padding:80px 0}.split{grid-template-columns:minmax(0,1fr);gap:44px}}
-
-/* ---------- steps ---------- */
-.steps{list-style:none;margin-top:34px}
-.steps button{position:relative;display:flex;gap:20px;width:100%;padding:19px 0;border-top:1px solid var(--hair);text-align:left}
-.steps button::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.steps [aria-current=true]::before{transform:none;transition:transform 4.6s linear}
-.steps .n{font-family:var(--mono);font-size:12px;padding-top:4px;transition:color .2s}
-.steps [aria-current=true] .n{color:var(--deep)}
-.steps b{display:block;font-size:16px;font-weight:500;color:var(--ink)}
-.steps span span{display:block;margin-top:3px;font-size:15px;max-width:44ch}
-
-.stage{height:452px;position:relative}
-.stage .win-bar i{display:block;width:24px;height:6px;border-radius:9px;background:#e4e4e1;transition:background-color .3s}
-.stage .win-bar i.on{background:var(--green)}
-.stage .win-bar span:last-child{gap:6px}
-.scene-s{position:absolute;inset:49px 0 0;padding:26px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;pointer-events:none}
-.scene-s.on{opacity:1;transform:none}
-.scene-s.past{transform:translateY(-8px)}
-.sheet-m{width:100%;max-width:370px;margin:0 auto;border:1px solid var(--hair);border-radius:12px;background:#fff;box-shadow:var(--shadow);padding:20px}
-.sheet-m h4{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--body)}
-.kv{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:14px}
-.kv span:first-child{font-family:var(--mono);font-size:12px}
-.kv span:last-child{color:var(--ink);font-weight:500;text-align:right}
-.stamp{display:inline-flex;align-items:center;gap:7px;margin-top:18px;padding:8px 14px;border-radius:7px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:12px}
-.ck{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;flex:none}
-.prog{height:6px;margin-top:18px;border-radius:9px;background:#efefed;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--green);border-radius:9px}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:16px}
-.cal span{position:relative;aspect-ratio:1/1.12;border:1px solid var(--hair);border-radius:8px;background:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px}
-.cal .hit{border-color:var(--green);background:var(--soft);color:var(--deep)}
-.cal .hit::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:50%;background:var(--green)}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-family:var(--mono);font-size:12px}
-.key b{font-weight:500;color:var(--deep)}
-.sms{align-self:flex-start;max-width:82%;padding:10px 15px;border-radius:18px;font-size:14px;line-height:1.4;background:#ededeb;color:var(--ink)}
-.sms.me{align-self:flex-end;background:var(--accent);color:#fff}
-.live{display:flex;align-items:center;gap:10px;border:1px solid var(--hair);border-radius:10px;padding:13px 16px;font-family:var(--mono);font-size:13px;color:var(--ink);box-shadow:var(--shadow)}
-.live span:last-child{margin-left:auto;color:var(--deep);font-size:12px}
-.thread{display:flex;flex-direction:column;gap:9px;margin-top:22px}
-/* pieces enter in sequence each time a scene comes up */
-.scene-s.on .q{animation:rise .4s ease-out both;animation-delay:calc(.25s + var(--n)*.28s)}
-.scene-s.on .stamp{animation:wipe .5s ease-out 1.7s both}
-.scene-s.on .prog i{animation:grow 3.4s ease-in-out .5s both}
-@keyframes rise{from{opacity:0;transform:translateY(9px)}}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes grow{from{width:0}}
-
-/* ---------- google listing ---------- */
-.g-search{display:flex;align-items:center;gap:10px;margin:18px 18px 0;padding:0 16px;height:44px;border:1px solid var(--hair);border-radius:999px;color:var(--ink);font-size:15px;box-shadow:var(--shadow)}
-.g-search svg{width:16px;height:16px;fill:none;stroke:var(--body);stroke-width:2;flex:none}
-.g-search .cur{width:1.5px;height:18px;margin-left:-8px;background:var(--accent);animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-.g-map{display:block;width:calc(100% - 36px);margin:14px 18px 0;border-radius:10px}
-.g-pin{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
-.g-list{list-style:none;margin-top:14px;border-top:1px solid var(--hair)}
-.g-list li{display:flex;align-items:center;gap:13px;padding:11px 18px;border-bottom:1px solid var(--hair);font-size:14px}
-.g-list li:last-child{border:0}
-.g-list b{font-weight:500;color:var(--ink);min-width:62px}
-.g-list li>span:last-child{margin-left:auto;font-family:var(--mono);font-size:12px;text-align:right}
-.tick{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--deep);transition:background-color .4s,color .4s}
-.g-list li.flash .tick{background:var(--accent);color:#fff}
-.google.wait .g-pin{transform:translateY(-34px);opacity:0}
-.google.wait .g-list li{opacity:.35}
-.g-list li{transition:opacity .4s}
-.bul{list-style:none;margin-top:30px}
-.bul li{display:flex;align-items:center;gap:13px;padding:13px 0;border-top:1px solid var(--hair);font-size:15px;color:var(--ink)}
-.c{display:grid;place-items:center;flex:none;width:17px;height:17px;border-radius:50%;background:var(--soft);color:var(--deep)}
-.c .ck{width:9px;height:9px}
-
-/* ---------- pricing ---------- */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:60px}
-.plan{position:relative;display:flex;flex-direction:column;height:100%;border:1px solid var(--hair);border-radius:12px;background:#fff;box-shadow:var(--shadow);padding:32px}
-.plan.lead-plan{border:2px solid var(--accent);padding:31px}
-.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:999px;background:var(--accent);color:#fff;padding:4px 13px;font-family:var(--mono);font-size:12px}
-.plan .name{font-family:var(--mono);font-size:13px;color:var(--body);font-weight:400}
-.price{display:flex;align-items:baseline;gap:8px;margin-top:12px;font-family:var(--serif);font-weight:300;font-size:52px;line-height:1;color:var(--ink);letter-spacing:-.01em}
-.price small{font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--body)}
-.plan .for{margin-top:14px;font-size:15px}
-.plan hr{border:0;border-top:1px solid var(--hair);margin:22px 0}
-.plan ul{list-style:none;display:grid;gap:11px}
-.plan li{display:flex;gap:11px;font-size:14.5px;line-height:1.45;color:var(--ink)}
-.plan li .c{margin-top:2px}
-.plan .btn{margin-top:auto;width:100%}
-.plan .gap{height:28px;flex:none}
-.seg{display:flex;gap:3px;margin-top:20px;padding:4px;border:1px solid var(--hair);border-radius:999px}
-.seg button{flex:1;height:34px;border-radius:999px;font-family:var(--mono);font-size:12px;transition:.15s}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.care{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 48px;align-items:center;margin-top:20px;border:1px solid var(--hair);border-radius:12px;background:var(--alt);padding:28px 32px}
-.care .price{font-size:40px}
-.care p:not(.name){font-size:15px;max-width:74ch}
-.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px;margin-top:44px;font-size:15px}
-.terms b{display:block;margin-bottom:5px;font-weight:500;color:var(--ink)}
-@media(max-width:900px){.plans,.terms{grid-template-columns:minmax(0,1fr)}.plans{max-width:520px;margin-inline:auto;gap:26px}.care{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- work ---------- */
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
-.card{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border:1px solid var(--hair);border-radius:14px;background:#fff;box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s}
-.card:hover{box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 36px rgba(0,0,0,.08);transform:translateY(-2px)}
-.card .vis{display:block;width:100%;border-bottom:1px solid var(--hair)}
-.card .in{display:flex;flex-direction:column;flex:1;padding:28px 30px 30px}
-.card .row{display:flex;align-items:center;gap:13px}
-.card img{width:42px;height:42px;border-radius:50%;flex:none}
-.card img.square{border-radius:10px}
-.card h3{font-size:30px;line-height:1.1;letter-spacing:-.01em}
-.card p{margin-top:14px;font-size:15px}
-.card .by{margin-top:18px;font-family:var(--mono);font-size:12px;color:var(--deep)}
-.card .go{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:auto;padding-top:22px;font-family:var(--mono);font-size:13px}
-.card .go a{color:var(--ink);text-decoration:none;text-underline-offset:4px}
-.card .go a:hover{color:var(--deep);text-decoration:underline}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;margin-top:44px}
+.card{position:relative}
+.card .shot{display:block;width:100%;height:auto;border:1px solid var(--hair);border-radius:12px;box-shadow:var(--shadow);transition:transform .25s}
+.card:hover .shot{transform:translateY(-3px)}
+.card h3{margin-top:24px;font-size:24px;letter-spacing:-.025em}
+.card p{margin-top:8px;font-size:16px}
+.go{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;font-size:16px}
 .card .more::before{content:"";position:absolute;inset:0}
 .card .ext{position:relative;z-index:1}
-@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}.card .in{padding:24px}}
-.dv-clip,.dv-bar{animation:dvb 7s ease-in-out infinite}
-@keyframes dvb{0%,8%{transform:translateX(516px)}45%,62%{transform:translateX(84px)}100%{transform:translateX(516px)}}
-.plate{animation:plate 7s cubic-bezier(.2,.8,.3,1) infinite both;animation-delay:calc(var(--n)*.38s)}
-@keyframes plate{0%{transform:translateX(150px);opacity:0}8%,78%{transform:none;opacity:1}86%,100%{transform:none;opacity:0}}
+@media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- steps ---------- */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:44px}
+.steps li{counter-increment:s;font-size:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);color:#35560f;font-size:15px;font-weight:600}
+.steps b{display:block;margin:16px 0 5px;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.01em}
+@media(max-width:860px){
+  .steps{grid-template-columns:minmax(0,1fr);gap:26px;max-width:560px}
+  .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 18px}
+  .steps b{margin:3px 0 3px}.steps li::before{grid-row:span 2}
+}
+
+/* ---------- pricing ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
+.plan{border:1px solid var(--hair);border-radius:14px;background:#fff;padding:30px}
+.plan h3,.care h3{font-size:17px}
+.price{margin-top:8px;font-size:42px;line-height:1.1;font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+.price small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--body)}
+.plan p{margin-top:12px;font-size:16px}
+.plan ul{list-style:none;display:grid;gap:8px;margin-top:20px;padding-top:20px;border-top:1px solid var(--hair);font-size:16px;color:var(--ink)}
+.plan li{position:relative;padding-left:26px}
+.plan li::before{content:"";position:absolute;left:2px;top:.36em;width:13px;height:7px;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.care{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 52px;align-items:center;margin-top:20px;border-radius:14px;background:var(--soft);padding:28px 30px;font-size:16px;color:#43523a}
+.care .price{font-size:34px}.care .price small{color:inherit}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;margin-top:40px;font-size:16px}
+.terms b{display:block;margin-bottom:3px;font-weight:600;color:var(--ink)}
+@media(max-width:860px){.plans,.terms,.care{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- google listing ---------- */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr);gap:40px}}
+.g{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.g-q{display:flex;align-items:center;gap:11px;height:48px;margin:18px;padding:0 18px;border:1px solid var(--hair);border-radius:999px;color:var(--ink)}
+.g-q svg{width:17px;height:17px;fill:none;stroke:var(--body);stroke-width:2;flex:none}
+.g-map{display:block;width:100%}
+.g-in{padding:20px 22px 24px}
+.g-in b{display:block;font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.g-in span{font-size:16px}.g-in .open{color:var(--accent);font-weight:500}
+.g-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.g-b i{font-style:normal;font-size:15px;font-weight:500;padding:8px 17px;border-radius:999px;border:1px solid var(--hair);color:var(--ink)}
+.g-b i:first-child{background:var(--accent);border-color:var(--accent);color:#fff}
 
 /* ---------- faq ---------- */
-.faq{max-width:760px;margin:48px auto 0;border-bottom:1px solid var(--hair)}
-.faq details{border-top:1px solid var(--hair)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding:22px 0;font-family:var(--serif);font-weight:300;font-size:21px;line-height:1.35;color:var(--ink);transition:color .15s}
-.faq summary:hover{color:var(--deep)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 72px}
+@media(max-width:860px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:20px 0;font-size:18px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.faq details:first-child summary{padding-top:6px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";flex:none;width:24px;height:24px;margin-top:2px;border:1px solid var(--hair);border-radius:50%;background:linear-gradient(var(--body) 0 0) center/10px 1.5px no-repeat,linear-gradient(var(--body) 0 0) center/1.5px 10px no-repeat;transition:transform .25s}
-.faq details[open]:not(.shut) summary::after{transform:rotate(45deg)}
-.faq p{padding:0 44px 24px 0;max-width:64ch}
-.faq .a{overflow:hidden}
+.faq summary::after{content:"+";flex:none;font-weight:400;font-size:22px;line-height:1;color:var(--body);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 22px 0}
 
-/* ---------- about + final cta ---------- */
-.about{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:36px;align-items:center;border:1px solid var(--hair);border-radius:16px;background:#fff;box-shadow:var(--shadow-lg);padding:36px}
-.about img{display:block;width:148px;height:148px;border-radius:14px;object-fit:cover}
-.about h2{font-size:34px;margin-top:6px}
-.about p{margin-top:10px;max-width:46ch}
-.about .li{font-family:var(--mono);font-size:13px;color:var(--ink);text-decoration:none;text-underline-offset:4px}
-.about .li:hover{color:var(--deep);text-decoration:underline}
-@media(max-width:1000px){.about{grid-template-columns:auto minmax(0,1fr)}.about .li{grid-column:1/-1}}
-@media(max-width:600px){.about{grid-template-columns:minmax(0,1fr);gap:22px;padding:24px}.about img{width:104px;height:104px}}
-.final h2{font-size:clamp(38px,5vw,62px);margin:0}
-.final ul{list-style:none;display:inline-grid;gap:12px;margin-top:34px;text-align:left}
-.final li{display:flex;align-items:flex-start;gap:12px;color:var(--ink)}
-.final li .c{margin-top:4px}
-.final .or{margin-top:18px;font-family:var(--mono);font-size:13px}
-.final .or a,.step a{color:var(--ink);text-underline-offset:4px}
+/* ---------- about + contact ---------- */
+.about{display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center;max-width:860px;margin:0 auto}
+.about img{display:block;width:220px;height:220px;border-radius:16px;object-fit:cover}
+.about p{margin-top:14px}
+.about .cta{justify-content:flex-start;margin-top:26px}
+@media(max-width:640px){.about{grid-template-columns:minmax(0,1fr);gap:26px}.about img{width:120px;height:120px}.about .cta{align-items:center}}
 
-/* ---------- footer ---------- */
-footer{border-top:1px solid var(--hair);padding:56px 0}
-footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px}
-footer p{margin-top:12px;font-family:var(--mono);font-size:12px;line-height:1.7}
-footer h4{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--ink);margin-bottom:12px}
-footer li{list-style:none}
-footer li a{display:inline-block;padding:4px 0;font-size:14px;color:var(--body);text-decoration:none}
-footer li a:hover{color:var(--ink)}
-@media(max-width:600px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+footer{border-top:1px solid var(--hair);padding:30px 0 40px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
+footer nav{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer a{color:var(--body);text-decoration:none}
+footer a:hover{color:var(--ink)}
 
 /* ---------- mockup request dialog ---------- */
-dialog.sheet{border:1px solid var(--hair);margin:auto;width:min(100vw,430px);max-width:100vw;max-height:100dvh;background:#fff;color:var(--body);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}
-dialog.sheet::backdrop{background:rgba(17,17,16,.42);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-dialog.sheet[open]{animation:rise .3s ease-out}
+dialog.sheet{border:0;margin:auto;width:min(100vw,430px);max-width:100vw;max-height:100dvh;background:#fff;color:var(--body);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}
+dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
 @media(max-width:520px){
   dialog.sheet{margin:auto 0 0;width:100vw;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}
-  dialog.sheet[open]{animation:up .38s cubic-bezier(.22,.9,.3,1)}
+  dialog.sheet[open]{animation:up .35s cubic-bezier(.22,.9,.3,1)}
   @keyframes up{from{transform:translateY(100%)}}
 }
-.sh{display:flex;flex-direction:column;min-height:min(520px,88dvh)}
-.sh-top{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:var(--alt);border-bottom:1px solid var(--hair)}
-.sh-back,.sh-x{width:36px;height:36px;border-radius:9px;border:1px solid var(--hair);background:#fff;color:var(--ink);font-size:15px;line-height:1;display:grid;place-items:center}
+.sh{display:flex;flex-direction:column;min-height:min(500px,88dvh);padding:16px 26px 24px}
+.sh-top{display:flex;align-items:center;justify-content:space-between}
+.sh-back,.sh-x{width:38px;height:38px;border-radius:50%;background:var(--alt);color:var(--ink);font-size:16px;line-height:1;display:grid;place-items:center}
 .sh-back[hidden]{display:block;visibility:hidden}
-.dots{display:flex;gap:6px}
-.dots i{width:24px;height:6px;border-radius:9px;background:#e4e4e1;transition:background-color .3s}
-.dots i.on{background:var(--green)}
-.steps-wrap{flex:1;position:relative;margin:0 26px}
-.step{position:absolute;inset:0;padding-top:34px;opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s}
-.step.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.step.past{transform:translateY(-8px)}
-.ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--deep)}
-.ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.step h3{margin-top:18px;font-size:31px;line-height:1.1;letter-spacing:-.01em}
-.step p{margin-top:9px}
-.step input{margin-top:26px;width:100%;height:52px;padding:0 16px;border:1px solid rgba(0,0,0,.22);border-radius:10px;background:#fff;font-family:inherit;font-size:18px;color:var(--ink)}
-.step input:focus{outline:2px solid var(--green);outline-offset:-1px;border-color:var(--green)}
-.step input::placeholder{color:#8c8c89}
-.big{margin:18px 26px 0;height:50px;border-radius:999px;background:var(--accent);color:#fff;font-size:16px;font-weight:500;transition:background-color .15s,opacity .2s}
+.dots{display:flex;gap:7px}
+.dots i{width:7px;height:7px;border-radius:4px;background:#d8d8d4;transition:.3s}
+.dots i.on{width:20px;background:var(--accent)}
+.steps-wrap{flex:1;position:relative}
+.step{position:absolute;inset:0;padding-top:44px;opacity:0;visibility:hidden;transform:translateX(20px);transition:opacity .3s,transform .3s,visibility .3s}
+.step.on{opacity:1;visibility:visible;transform:none}
+.step.past{transform:translateX(-20px)}
+.step h3{font-size:30px;line-height:1.1;letter-spacing:-.03em}
+.step p{margin-top:10px}
+.step a{color:var(--ink)}
+.step input{margin-top:26px;width:100%;height:54px;padding:0 16px;border:1px solid rgba(0,0,0,.25);border-radius:11px;background:#fff;font-family:inherit;font-size:18px;color:var(--ink)}
+.step input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.step input::placeholder{color:#8a8a86}
+.big{margin-top:18px;height:52px;border-radius:999px;background:var(--accent);color:#fff;font-size:17px;font-weight:500;transition:background-color .15s,opacity .2s}
 .big:hover{background:#3d6317}
 .big:disabled{opacity:.35;cursor:default}
-.sh-fine{padding:12px 0 22px;text-align:center;font-family:var(--mono);font-size:12px}
+.sh-fine{margin-top:12px;text-align:center;font-size:14px}
 
-/* ---------- reveal on scroll ---------- */
-.js .r{opacity:0;transform:translateY(16px)}
-.js .r.in{opacity:1;transform:none;transition:opacity .5s ease-out var(--d,0s),transform .5s ease-out var(--d,0s)}
-/* loops only run while they're on screen */
-.js .loop:not(.see) *{animation-play-state:paused!important}
-
+/* ---------- one quiet fade as sections arrive ---------- */
+.js .r{opacity:0;transform:translateY(14px)}
+.js .r.in{opacity:1;transform:none;transition:opacity .5s ease-out,transform .5s ease-out}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .r{opacity:1;transform:none}
-  .js .ridge path.near,.js .ridge path.far{stroke-dashoffset:0}
-  .js .ridge .town,.js .ridge .fill{opacity:1}
-  .dv-clip,.dv-bar{transform:translateX(300px)}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
-<header class="nav" id="nav">
+<header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 L11 7 L17 20 L22 10 L30 27 Z" fill="currentColor"/></svg> Ethan Gardner</a>
-    <nav class="links" aria-label="Sections">
-      <a href="#how">How it works</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#work">Work</a>
-      <a href="#questions">Questions</a>
-    </nav>
-    <div class="side">
-      <a class="btn sm ghost tel" href="tel:+12083151420">(208) 315-1420</a>
-      <button class="btn sm" type="button" data-mockup>Free mockup</button>
-    </div>
+    <a class="sec-link" href="#work">Work</a>
+    <a class="sec-link" href="#pricing">Pricing</a>
+    <a class="call" href="tel:+12083151420">(208) 315-1420</a>
   </div>
 </header>
 
@@ -451,352 +261,190 @@ dialog.sheet[open]{animation:rise .3s ease-out}
 
   <section class="hero">
     <div class="wrap">
-      <div class="r"><span class="pill">Free homepage mockup first</span></div>
-      <h1 class="r" style="--d:.05s">Websites for McCall, New&nbsp;Meadows &amp; Cascade <em>businesses.</em></h1>
-      <p class="lead r" style="--d:.1s">I'll design your new homepage <strong>for free</strong> before you pay anything. If you like it, I build it. If not, no hard feelings and no cost.</p>
-      <div class="cta r" style="--d:.15s">
+      <h1>Websites for McCall, New&nbsp;Meadows &amp; Cascade businesses.</h1>
+      <p class="lead">I'll design your new homepage <strong>for free</strong> before you pay anything. If you like it, I build it. If not, no hard feelings and no cost.</p>
+      <div class="cta">
         <a class="btn" href="tel:+12083151420">Call or text (208) 315-1420</a>
-        <a class="btn ghost" href="mailto:ethan@ethgrd.com">ethan@ethgrd.com</a>
+        <a class="plain" href="mailto:ethan@ethgrd.com">ethan@ethgrd.com</a>
       </div>
 
-      <div class="win studio loop r" id="studio" style="--d:.25s">
-        <div class="win-bar">
-          <span><i class="dot"></i><b>Your homepage</b><span class="hide">being built</span></span>
-          <div class="tabs" role="group" aria-label="Example business">
-            <button type="button" data-biz="diner" aria-pressed="true">Diner</button>
-            <button type="button" data-biz="lodge" aria-pressed="false">Lodge</button>
-            <button type="button" data-biz="build" aria-pressed="false">Builder</button>
-          </div>
-        </div>
-        <div class="studio-grid" role="img" aria-label="Animated example: a one-page website for a made-up local business fills in piece by piece while a checklist beside it ticks off what's included.">
-          <div class="canvas">
-            <div class="site" id="site" data-s="5" data-biz="diner">
-              <div class="url"><i></i><i></i><i></i><span data-t="url">yourbusiness.com</span></div>
-              <div class="pg">
-                <div class="pg-hero">
-                  <svg class="art now" data-art="diner" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice">
+      <div class="mock" id="mock" data-biz="diner" role="img" aria-label="Example homepage for a made-up local business, shown on a computer and on a phone.">
+        <div class="site">
+          <div class="url"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+          <div class="pic"><svg class="art now" data-art="diner" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice">
                     <rect width="600" height="260" fill="#fbe3bd"/><circle cx="470" cy="92" r="58" fill="#f6b95f"/>
                     <path d="M250 206 L330 120 L380 168 L452 92 L540 180 L600 140 V260 H250Z" fill="#e2a06a"/>
                     <rect x="322" y="142" width="250" height="84" rx="8" fill="#fff7ea"/><rect x="322" y="142" width="250" height="20" rx="8" fill="#b83a26"/>
                     <g fill="#33150f"><rect x="340" y="174" width="44" height="34" rx="3"/><rect x="392" y="174" width="44" height="34" rx="3"/><rect x="500" y="174" width="56" height="34" rx="3"/></g>
                     <g fill="#ffd98c"><rect x="344" y="178" width="36" height="26"/><rect x="396" y="178" width="36" height="26"/><rect x="504" y="178" width="48" height="26"/></g>
                     <rect x="450" y="172" width="36" height="54" rx="3" fill="#7d2a1e"/><rect x="0" y="226" width="600" height="34" fill="#7d2a1e"/>
-                    <path d="M410 142V96" stroke="#33150f" stroke-width="5"/><rect x="368" y="62" width="88" height="42" rx="21" fill="#b83a26"/><text x="412" y="90" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#fff7ea">eat</text>
-                  </svg>
-                  <svg class="art" data-art="lodge" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice">
+                    <path d="M410 142V96" stroke="#33150f" stroke-width="5"/><rect x="368" y="62" width="88" height="42" rx="8" fill="#b83a26"/><text x="412" y="90" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="20" fill="#fff7ea">DINER</text>
+                  </svg><svg class="art" data-art="lodge" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice">
                     <rect width="600" height="260" fill="#dcebe9"/><circle cx="544" cy="50" r="20" fill="#fff"/>
                     <path d="M210 176 L310 74 L366 128 L440 48 L540 150 L600 104 V190 H210Z" fill="#9fbfc2"/><path d="M440 48 l-26 28 17 8 12-9 13 12 14-9z" fill="#fff"/>
                     <rect y="176" width="600" height="84" fill="#2f6b7d"/><g stroke="#7fb0ba" stroke-width="2"><path d="M300 204h70M430 222h100M250 236h60M520 198h50"/></g>
                     <g fill="#1d4a3c"><path d="M330 180l18-52 18 52zM356 180l14-40 14 40zM540 180l20-62 20 62zM570 180l16-44 16 44z"/></g>
                     <path d="M410 180v-36l46-32 46 32v36z" fill="#6b4226"/><path d="M400 148l56-40 56 40" fill="none" stroke="#3b2415" stroke-width="7"/><rect x="424" y="152" width="20" height="16" fill="#ffd98c"/><rect x="466" y="152" width="20" height="28" fill="#ffd98c"/>
-                  </svg>
-                  <svg class="art" data-art="build" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice">
+                  </svg><svg class="art" data-art="build" viewBox="0 0 600 260" preserveAspectRatio="xMaxYMid slice">
                     <rect width="600" height="260" fill="#ebe6dc"/><path d="M230 214 L340 126 L400 170 L500 88 L600 172 V260 H230Z" fill="#d6cebf"/>
                     <g fill="none" stroke="#b4520f" stroke-width="8" stroke-linejoin="round"><path d="M330 218v-84l112-68 112 68v84M330 134h224M442 66v152M386 134v84M498 134v84"/><path d="M386 134l56-34 56 34" stroke-width="6"/></g>
                     <rect y="218" width="600" height="42" fill="#24211d"/><g fill="#d99a5e"><rect x="284" y="206" width="38" height="6"/><rect x="280" y="212" width="46" height="6"/></g>
                   </svg>
-                  <div class="pg-copy"><small class="p p1" data-t="name">Sunup Diner</small><strong class="p p1" data-t="line">Breakfast all day.</strong><span class="pg-call p p3">Call (208) 555-0142</span></div>
-                </div>
-                <div class="tiles">
-                  <div class="tile p p2"><b data-t="a">Breakfast</b><span data-t="a2">from $9</span></div>
-                  <div class="tile p p2"><b data-t="b">Lunch</b><span data-t="b2">from $12</span></div>
-                  <div class="tile p p2"><b>Hours</b><span data-t="h">6am to 2pm</span></div>
-                  <div class="tile map p"><svg class="p p3" viewBox="0 0 120 62" preserveAspectRatio="xMidYMid slice"><path d="M-5 46C30 40 40 18 70 20S110 8 130 10M58-5C54 20 62 40 56 70" fill="none" stroke="#fff" stroke-width="6"/><path d="M60 38c-8-9-10-12-10-17a10 10 0 0 1 20 0c0 5-2 8-10 17z" fill="var(--t)"/><circle cx="60" cy="21" r="3.6" fill="#fff"/></svg></div>
-                </div>
-              </div>
-            </div>
-            <div class="phone site-vars" id="phone">
-              <div class="scene"><svg class="pic" viewBox="300 0 300 260" preserveAspectRatio="xMidYMax slice" width="100%" height="100%"></svg></div>
-              <span class="pg-call">Tap to call</span>
-              <div class="tile"><b data-t="a">Breakfast</b><span data-t="a2">from $9</span></div>
-            </div>
-            <div class="found"><svg viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#e8f3d7"/><path d="M14 22c-5-6-6.500-8-6.500-11a6.500 6.500 0 0 1 13 0c0 3-1.500 5-6.500 11z" fill="#4f7f1f"/><circle cx="14" cy="11" r="2.400" fill="#fff"/></svg><span><b data-t="name">Sunup Diner</b><small>now on Google Maps</small></span></div>
+            <div class="copy"><small data-t="name">Sunup Diner</small><strong data-t="line">Breakfast all day.</strong><span class="tap">Call (208) 555-0142</span></div>
           </div>
-          <div class="list">
-            <div class="list-head"><b>One-page site</b><span>$750</span></div>
-            <ul id="rows">
-              <li><b>One polished homepage</b><span class="st done">Done</span><span class="track done"><i></i></span></li>
-              <li><b>Services, hours, photos</b><span class="st done">Done</span><span class="track done"><i></i></span></li>
-              <li><b>Click-to-call &amp; map</b><span class="st done">Done</span><span class="track done"><i></i></span></li>
-              <li><b>Looks right on phones</b><span class="st done">Done</span><span class="track done"><i></i></span></li>
-              <li><b>Google Business Profile</b><span class="st done">Done</span><span class="track done"><i></i></span></li>
-            </ul>
+          <div class="tiles">
+            <div class="tile"><b data-t="a">Menu</b><span data-t="a2">Breakfast and lunch</span></div>
+            <div class="tile"><b>Hours</b><span data-t="h">6am to 2pm, daily</span></div>
+            <div class="tile opt"><b>Find us</b><span data-t="f">Map and directions</span></div>
           </div>
         </div>
-        <div class="win-foot"><span>Made-up businesses, for show</span><span><i class="dot"></i>$0 until you say yes</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="ridge loop" id="ridge" aria-label="Serving New Meadows, McCall and Cascade">
-    <p>I'm local, so you can meet me in person</p>
-    <svg viewBox="0 0 1200 210" aria-hidden="true">
-      <path class="far" pathLength="1" d="M0 130 L90 82 L150 112 L250 44 L330 104 L420 62 L500 110 L610 30 L700 98 L790 56 L880 108 L980 50 L1080 112 L1200 70"/>
-      <path class="fill" d="M0 186 L120 140 L200 164 L290 122 L380 166 L470 132 L600 84 L700 150 L780 126 L860 164 L930 130 L1040 170 L1200 138 V210 H0Z"/>
-      <path class="near" pathLength="1" d="M0 186 L120 140 L200 164 L290 122 L380 166 L470 132 L600 84 L700 150 L780 126 L860 164 L930 130 L1040 170 L1200 138"/>
-      <g class="town" style="--n:0"><circle class="halo" cx="290" cy="122" r="6"/><circle class="pin" cx="290" cy="122" r="6"/><text x="290" y="102">New Meadows</text></g>
-      <g class="town" style="--n:1"><circle class="halo b" cx="600" cy="84" r="6"/><circle class="pin" cx="600" cy="84" r="6"/><text x="600" y="64">McCall</text></g>
-      <g class="town" style="--n:2"><circle class="halo c" cx="930" cy="130" r="6"/><circle class="pin" cx="930" cy="130" r="6"/><text x="930" y="110">Cascade</text></g>
-    </svg>
-  </section>
-
-  <section class="section" id="how">
-    <div class="wrap split">
-      <div>
-        <div class="eyebrow r">How it works</div>
-        <h2 class="r" style="--d:.05s">Four steps, then <em>it's live.</em></h2>
-        <ol class="steps r" id="steps" style="--d:.1s">
-          <li><button type="button"><span class="n">01</span><span><b>Free mockup</b><span>Tell me about your business and I'll design your homepage. No cost, no commitment.</span></span></button></li>
-          <li><button type="button"><span class="n">02</span><span><b>You approve</b><span>We agree on the pages and the price in writing before any work starts.</span></span></button></li>
-          <li><button type="button"><span class="n">03</span><span><b>I build it</b><span>Usually 1 to 2 weeks, with two rounds of revisions so it looks the way you want.</span></span></button></li>
-          <li><button type="button"><span class="n">04</span><span><b>It goes live</b><span>On a domain registered in your name. With the Care Plan, small changes later are a text away.</span></span></button></li>
-        </ol>
-      </div>
-      <div class="win stage loop r" id="stage" style="--d:.15s" aria-hidden="true">
-        <div class="win-bar"><span id="stageName">Step 1 · Mockup</span><span><i class="on"></i><i></i><i></i><i></i></span></div>
-        <div class="scene-s on">
-          <div class="sheet-m">
-            <h4>New mockup request</h4>
-            <div class="kv q" style="--n:0"><span>Name</span><span>Your name</span></div>
-            <div class="kv q" style="--n:1"><span>Business</span><span>Your business</span></div>
-            <div class="kv q" style="--n:2"><span>Phone</span><span>(208) 555-0100</span></div>
-            <div class="prog"><i></i></div>
-            <h4 style="margin-top:10px">designing your homepage…</h4>
-          </div>
-        </div>
-        <div class="scene-s">
-          <div class="sheet-m">
-            <h4>The agreement, in writing</h4>
-            <div class="kv q" style="--n:0"><span>Pages</span><span>One-page site</span></div>
-            <div class="kv q" style="--n:1"><span>Price</span><span>$750</span></div>
-            <div class="kv q" style="--n:2"><span>To start</span><span>$375</span></div>
-            <div class="kv q" style="--n:3"><span>When it's live</span><span>$375</span></div>
-            <span class="stamp"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Approved by you</span>
-          </div>
-        </div>
-        <div class="scene-s">
-          <div class="mono q" style="--n:0">A typical two-week build</div>
-          <div class="cal" id="cal"></div>
-          <div class="key q" style="--n:5"><span><b>1</b> start</span><span><b>6</b> revision one</span><span><b>10</b> revision two</span><span><b>14</b> live</span></div>
-        </div>
-        <div class="scene-s">
-          <div class="live q" style="--n:0"><i class="dot"></i><span>yourbusiness.com</span><span>owned by you</span></div>
-          <div class="thread">
-            <div class="sms me q" style="--n:3">Hey, we're closed Monday</div>
-            <div class="sms q" style="--n:7">Got it. It's on the site now.</div>
-          </div>
+        <div class="phone">
+          <div class="pic"><svg class="art" id="phoneArt" viewBox="300 0 300 260" preserveAspectRatio="xMidYMax slice"></svg></div>
+          <span class="tap">Tap to call</span>
+          <div class="tile"><b data-t="a">Menu</b></div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="section alt" id="google">
-    <div class="wrap split">
-      <div class="win google loop r" id="gmock" role="img" aria-label="Animated example of a Google search for a diner near me finding a made-up local business, with its map pin, hours, phone, photos and reviews.">
-        <div class="win-bar"><span><i class="dot"></i>Google Business Profile</span><span>example</span></div>
-        <div class="g-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg><span id="gq">diner near me</span><i class="cur"></i></div>
-        <svg class="g-map" viewBox="0 0 480 150">
-          <rect width="480" height="150" fill="#eef1e8"/><path d="M0 0H150C170 40 120 66 86 78S20 96 0 92Z" fill="#cfe3e6"/>
-          <g fill="none" stroke="#fff" stroke-width="9"><path d="M170-5C150 60 230 80 250 160M-5 128C120 120 200 108 300 66S430 30 490 34"/></g>
-          <g fill="none" stroke="#fff" stroke-width="4"><path d="M300-5L330 155M390-5L400 155M250 112L490 96M196 30L490 -2"/></g>
-          <g class="g-pin"><path d="M300 74c-15-17-18-23-18-31a18 18 0 0 1 36 0c0 8-3 14-18 31z" fill="#4f7f1f"/><circle cx="300" cy="43" r="6.500" fill="#fff"/></g>
-          <text x="328" y="50" font-family="Geist,sans-serif" font-weight="600" font-size="14" fill="#111110" class="g-pin">Sunup Diner</text>
-        </svg>
-        <ul class="g-list">
-          <li><span class="tick"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b>Hours</b><span>open until 2pm</span></li>
-          <li><span class="tick"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b>Phone</b><span>one tap to call</span></li>
-          <li><span class="tick"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b>Photos</b><span>yours, not stock</span></li>
-          <li><span class="tick"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><b>Reviews</b><span>in one place</span></li>
-        </ul>
-      </div>
-      <div>
-        <div class="eyebrow r">Included with every site</div>
-        <h2 class="r" style="--d:.05s">Show up when someone <em>searches.</em></h2>
-        <p class="lead r" style="--d:.1s">Every site includes Google Business Profile setup. That's the listing with your map pin, hours, photos and reviews that shows up when someone searches your name or "diner near me." It's how most people around here find you, so I set it up or clean it up as part of the job.</p>
-        <ul class="bul r" style="--d:.15s">
-          <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Set up new, or cleaned up if you have one</li>
-          <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Linked to your new site</li>
-          <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Part of every package</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="pricing">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow r">Pricing</div>
-        <h2 class="r" style="--d:.05s">Flat prices, <em>in writing.</em></h2>
-        <p class="lead r" style="--d:.1s">The scope is agreed before work starts. 50% to start, 50% when your site goes live.</p>
-      </div>
-      <div class="plans">
-        <div class="r" style="--d:.05s"><article class="plan lead-plan">
-          <span class="badge">$0 down option</span>
-          <h3 class="name">One-page site</h3>
-          <div class="price"><span id="p1">$750</span><small id="p1s">once</small></div>
-          <div class="seg" role="group" aria-label="How to pay for the one-page site"><button type="button" aria-pressed="true" data-pay="once">Pay once</button><button type="button" aria-pressed="false" data-pay="mo">$0 down</button></div>
-          <p class="for" id="p1f" aria-live="polite">For shops, restaurants, trades, and anyone who just needs to be found.</p>
-          <hr>
-          <ul>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>One polished homepage</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Services, hours, photos</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Click-to-call &amp; map</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Looks right on phones</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Google Business Profile setup</li>
-          </ul>
-          <span class="gap"></span><button class="btn" type="button" data-mockup>Get my free mockup</button>
-        </article></div>
-        <div class="r" style="--d:.12s"><article class="plan">
-          <h3 class="name">Standard site</h3>
-          <div class="price">$1,500<small>once</small></div>
-          <p class="for">For lodging, restaurants with menus, realtors, and builders.</p>
-          <hr>
-          <ul>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Up to 5 pages</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Menu, gallery, or listings</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Contact form</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Google Business Profile setup</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Basic Google search setup</li>
-          </ul>
-          <span class="gap"></span><button class="btn line" type="button" data-mockup>Get my free mockup</button>
-        </article></div>
-        <div class="r" style="--d:.19s"><article class="plan">
-          <h3 class="name">Custom</h3>
-          <div class="price">$2,500<small>and up</small></div>
-          <p class="for">For businesses that need more than pages. Quoted after a quick call.</p>
-          <hr>
-          <ul>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Online booking, ordering, or a store</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>More than 5 pages</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>A simple editor, if you want to update it yourself</li>
-            <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Google Business Profile setup</li>
-          </ul>
-          <span class="gap"></span><a class="btn line" href="tel:+12083151420">Call or text me</a>
-        </article></div>
-      </div>
-      <div class="care r">
-        <div><p class="name mono">Care plan</p><div class="price">$50<small>/month</small></div></div>
-        <p>Hosting, security certificate, and up to 30 minutes of small updates a month (hours, prices, photos, menu changes). Text or call me and it's done. Unused time doesn't roll over, and anything bigger gets a quick quote first. You never have to log into anything unless you want to.</p>
-      </div>
-      <div class="terms r">
-        <p><b>Rather not pay upfront?</b>Get the One-Page Site for $0 down and $125/month for 12 months, care plan included. It's a 12-month agreement, in writing like everything else. After that it's $50/month for the care plan, if you want to keep it.</p>
-        <p><b>You own your domain</b>Your domain is registered in your name, so it's yours. You're never locked in to me.</p>
-        <p><b>No surprises</b>Pages and price are agreed in writing before work starts. And I'm local, so you can meet me in person.</p>
+      <div class="pick" id="pick" role="group" aria-label="Example business">
+        <button type="button" data-biz="diner" aria-pressed="true">Diner</button>
+        <button type="button" data-biz="lodge" aria-pressed="false">Lodge</button>
+        <button type="button" data-biz="build" aria-pressed="false">Builder</button>
+        <span>Made-up examples. Yours gets designed around your business.</span>
       </div>
     </div>
   </section>
 
   <section class="section alt" id="work">
     <div class="wrap">
-      <div class="center">
-        <div class="eyebrow r">Work</div>
-        <h2 class="r" style="--d:.05s">Two different looks, <em>one job.</em></h2>
-        <p class="lead r" style="--d:.1s">Turn a visitor into a customer. The design fits the business, not the designer.</p>
-      </div>
+      <h2>Sites I've designed and built</h2>
       <div class="work">
-        <div class="r" style="--d:.05s"><article class="card">
-          <svg class="vis loop" viewBox="0 0 600 270" aria-hidden="true">
-            <defs>
-              <clipPath id="dvc"><rect class="dv-clip" width="600" height="270"/></clipPath>
-              <g id="rig"><path d="M92 190V152q0-12 12-14l62-12 44-46q8-8 20-8h168q12 0 20 9l36 43 44 10q12 3 12 16v40z"/></g>
-              <pattern id="mud" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="2.600" fill="#6f5636" opacity=".55"/><circle cx="16" cy="15" r="1.800" fill="#6f5636" opacity=".5"/><circle cx="14" cy="3" r="1.200" fill="#6f5636" opacity=".5"/></pattern>
-              <g id="glass"><path d="M184 126l36-38q4-4 10-4h62v42zM304 84h88q8 0 13 6l29 36H304z"/></g>
-              <g id="wheels"><circle cx="186" cy="192" r="33" fill="#1b1b1a"/><circle cx="420" cy="192" r="33" fill="#1b1b1a"/></g>
-            </defs>
-            <rect width="600" height="270" fill="#d9cfbc"/><rect y="222" width="600" height="48" fill="#b9aa8e"/>
-            <use href="#rig" fill="#8f8a78"/><use href="#rig" fill="url(#mud)"/><use href="#glass" fill="#a39c86"/><use href="#wheels"/><g fill="#7a6a4d"><circle cx="186" cy="192" r="15"/><circle cx="420" cy="192" r="15"/></g>
-            <g clip-path="url(#dvc)">
-              <rect width="600" height="270" fill="#e9f1f6"/><rect y="222" width="600" height="48" fill="#cddce5"/>
-              <use href="#rig" fill="#0b2a45"/><path d="M104 150l90-14h260l44 10" fill="none" stroke="#5f8bb0" stroke-width="3" stroke-linecap="round"/><use href="#glass" fill="#bfe0f2"/><path d="M212 122l28-32M330 122l30-34" stroke="#fff" stroke-width="5" opacity=".8"/><use href="#wheels"/><g fill="#dfe7ec"><circle cx="186" cy="192" r="15"/><circle cx="420" cy="192" r="15"/></g>
-              <g fill="#fff"><path d="M476 92l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM140 96l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></g>
-            </g>
-            <g class="dv-bar"><rect x="-1.500" width="3" height="270" fill="#fff"/><circle cy="135" r="17" fill="#fff"/><path d="M-5 129l-6 6 6 6M5 129l6 6-6 6" fill="none" stroke="#111110" stroke-width="2"/></g>
-          </svg>
-          <div class="in">
-            <div class="row"><img src="assets/detailvalley.svg" alt="Detail Valley logo" width="42" height="42"><h3>Detail Valley</h3></div>
-            <p>My own mobile detailing business, serving McCall, Cascade &amp; Donnelly. I designed and built the site to do one job: get people in Valley County to book.</p>
-            <div class="by">Website designed &amp; built by me</div>
-            <div class="go"><a class="more" href="detailvalley.html">How I built it →</a><a class="ext" href="https://detailvalley.com">detailvalley.com ↗</a></div>
-          </div>
-        </article></div>
-        <div class="r" style="--d:.12s"><article class="card">
-          <svg class="vis loop" viewBox="0 0 600 270" aria-hidden="true">
-            <rect width="600" height="270" fill="#0f0f10"/>
-            <rect x="96" y="126" width="424" height="16" rx="8" fill="#8b8b8e"/><rect x="112" y="112" width="14" height="44" rx="4" fill="#c9c9cc"/>
-            <g fill="#ff5a1f"><rect class="plate" style="--n:0" x="132" y="52" width="38" height="164" rx="9"/><rect class="plate" style="--n:1" x="177" y="52" width="38" height="164" rx="9"/><rect class="plate" style="--n:2" x="222" y="66" width="38" height="136" rx="9"/><rect class="plate" style="--n:3" x="267" y="66" width="38" height="136" rx="9"/><rect class="plate" style="--n:4" x="312" y="80" width="38" height="108" rx="9"/><rect class="plate" style="--n:5" x="357" y="80" width="38" height="108" rx="9"/></g>
-            <rect x="403" y="91" width="34" height="86" rx="8" fill="none" stroke="#77777a" stroke-width="2" stroke-dasharray="6 5"/>
-            <text x="420" y="206" text-anchor="middle" font-family="Geist Mono,monospace" font-size="13" fill="#a5a5a8">next week</text>
-          </svg>
-          <div class="in">
-            <div class="row"><img class="square" src="assets/gainlapse.png" alt="Gainlapse app icon" width="42" height="42"><h3>Gainlapse</h3></div>
-            <p>The site for an iPhone app that turns one gym photo a week into a timelapse. Nothing like Detail Valley to look at, but the same job: turn a visitor into a customer.</p>
-            <div class="by">Website designed &amp; built by me</div>
-            <div class="go"><a class="more" href="gainlapse.html">How I built it →</a><a class="ext" href="https://gainlapse.com">gainlapse.com ↗</a></div>
-          </div>
-        </article></div>
+        <article class="card r">
+          <img class="shot" src="assets/detailvalley-site.jpg" alt="The Detail Valley homepage: a headline reading A spotless car, without leaving your driveway, beside a photo of a freshly detailed Land Cruiser" width="1200" height="750">
+          <h3>Detail Valley</h3>
+          <p>My own mobile detailing business, serving McCall, Cascade &amp; Donnelly. The site has one job: get people in Valley County to book.</p>
+          <div class="go"><a class="more plain" href="detailvalley.html">How I built it</a><a class="ext plain" href="https://detailvalley.com">detailvalley.com ↗</a></div>
+        </article>
+        <article class="card r">
+          <img class="shot" src="assets/gainlapse-site.jpg" alt="The Gainlapse homepage: the name in huge black letters on bright orange, beside a phone showing the app" width="1200" height="750">
+          <h3>Gainlapse</h3>
+          <p>An iPhone app that turns one gym photo a week into a timelapse. Nothing like Detail Valley to look at, but the same job: turn a visitor into a customer.</p>
+          <div class="go"><a class="more plain" href="gainlapse.html">How I built it</a><a class="ext plain" href="https://gainlapse.com">gainlapse.com ↗</a></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="questions">
-    <div class="wrap">
-      <div class="center">
-        <div class="eyebrow r">Questions</div>
-        <h2 class="r" style="--d:.05s">Good questions, <em>straight answers.</em></h2>
+  <section class="section" id="how">
+    <div class="wrap r">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><b>Free mockup</b><span>Tell me about your business and I'll design your homepage. No cost, no commitment.</span></li>
+        <li><b>You approve</b><span>We agree on the pages and the price in writing before any work starts.</span></li>
+        <li><b>I build it</b><span>Usually 1 to 2 weeks, with two rounds of revisions so it looks the way you want.</span></li>
+        <li><b>It goes live</b><span>On a domain registered in your name. With the Care Plan, small changes later are a text away.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="pricing">
+    <div class="wrap r">
+      <h2>Pricing</h2>
+      <div class="plans">
+        <article class="plan">
+          <h3>One-page site</h3>
+          <div class="price">$750</div>
+          <p>For shops, restaurants, trades, and anyone who just needs to be found.</p>
+          <ul><li>One polished homepage</li><li>Services, hours, photos</li><li>Click-to-call &amp; map</li><li>Looks right on phones</li><li>Google Business Profile setup</li></ul>
+        </article>
+        <article class="plan">
+          <h3>Standard site</h3>
+          <div class="price">$1,500</div>
+          <p>For lodging, restaurants with menus, realtors, and builders.</p>
+          <ul><li>Up to 5 pages</li><li>Menu, gallery, or listings</li><li>Contact form</li><li>Google Business Profile setup</li><li>Basic Google search setup</li></ul>
+        </article>
+        <article class="plan">
+          <h3>Custom</h3>
+          <div class="price"><small>from</small> $2,500</div>
+          <p>For businesses that need more than a standard site. Quoted after a quick call.</p>
+          <ul><li>Online booking, ordering, or a store</li><li>More than 5 pages</li><li>A simple editor to update it yourself</li><li>Google Business Profile setup</li></ul>
+        </article>
       </div>
-      <div class="faq r" id="faq">
+      <div class="care">
+        <div><h3>Care plan</h3><div class="price">$50<small>/month</small></div></div>
+        <p>Hosting, security certificate, and up to 30 minutes of small updates a month (hours, prices, photos, menu changes). Text or call me and it's done. Unused time doesn't roll over, and anything bigger gets a quick quote first. You never have to log into anything unless you want to.</p>
+      </div>
+      <div class="terms">
+        <p><b>Payment</b>50% to start, 50% when your site goes live.</p>
+        <p><b>Rather not pay upfront?</b>Get the One-Page Site for $0 down and $125/month for 12 months, care plan included. That's a 12-month agreement, put in writing. After that it's $50/month for the care plan, if you want to keep it.</p>
+        <p><b>What you can count on</b>Your domain is registered in your name, so you own it. Scope is agreed in writing before work starts. And I'm local, so you can meet me in person.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="google">
+    <div class="wrap split r">
+      <div>
+        <h2>Google is set up too</h2>
+        <p class="lead">Every site includes Google Business Profile setup. That's the listing with your map pin, hours, photos and reviews that shows up when someone searches your name or "diner near me."</p>
+        <p class="lead">It's how most people around here find you, so I set it up or clean it up as part of the job, and link it to your new site.</p>
+      </div>
+      <div class="g" role="img" aria-label="Example Google listing for a made-up diner, with a map pin, opening hours, and buttons for the website, directions and calling.">
+        <div class="g-q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg>diner near me</div>
+        <svg class="g-map" viewBox="0 0 480 170">
+          <rect width="480" height="170" fill="#eef1e8"/><path d="M0 0H160C182 44 128 72 92 86S20 108 0 104Z" fill="#cfe3e6"/>
+          <g fill="none" stroke="#fff" stroke-width="10"><path d="M180-5C160 66 240 90 262 180M-5 146C120 136 210 124 310 76S440 34 490 38"/></g>
+          <g fill="none" stroke="#fff" stroke-width="4"><path d="M310-5L342 175M400-5L412 175M262 128L490 110M204 34L490 -2"/></g>
+          <path d="M314 88c-17-19-20-26-20-35a20 20 0 0 1 40 0c0 9-3 16-20 35z" fill="#4f7f1f"/><circle cx="314" cy="53" r="7" fill="#fff"/>
+        </svg>
+        <div class="g-in"><b>Sunup Diner</b><span>Diner · <span class="open">Open</span> until 2pm</span><div class="g-b"><i>Website</i><i>Directions</i><i>Call</i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="questions">
+    <div class="wrap faq-grid r">
+      <h2>Questions</h2>
+      <div class="faq">
         <details open>
           <summary>What if you stop doing this someday?</summary>
-          <div class="a"><p>You're covered. Your domain is registered in your name, and I hand over everything it takes to run the site. Any web developer can pick it up from there. You're never locked in to me.</p></div>
+          <p>You're covered. Your domain is registered in your name, and I hand over everything it takes to run the site. Any web developer can pick it up from there. You're never locked in to me.</p>
         </details>
         <details>
           <summary>How long does it take?</summary>
-          <div class="a"><p>Your free mockup takes a few days. Once you approve it, most sites are live in 1 to 2 weeks. Custom work takes longer, and I'll give you a date up front.</p></div>
+          <p>Your free mockup takes a few days. Once you approve it, most sites are live in 1 to 2 weeks. Custom work takes longer, and I'll give you a date up front.</p>
         </details>
         <details>
           <summary>Do I have to write everything?</summary>
-          <div class="a"><p>No. We talk for 15 minutes about your business, I write a first draft, and you fix anything that's off. Send me photos if you have them. If not, I can take some.</p></div>
+          <p>No. We talk for 15 minutes about your business, I write a first draft, and you fix anything that's off. Send me photos if you have them. If not, I can take some.</p>
         </details>
         <details>
           <summary>What's a Google Business Profile, and why does it matter?</summary>
-          <div class="a"><p>It's the box that shows up on Google and Google Maps with your hours, phone number, photos and reviews. For a local business it often brings in more calls than the website itself. Every package includes setting it up or cleaning up the one you have, and linking it to your new site.</p></div>
+          <p>It's the box that shows up on Google and Google Maps with your hours, phone number, photos and reviews. For a local business it often brings in more calls than the website itself. Every package includes setting it up or cleaning up the one you have, and linking it to your new site.</p>
         </details>
         <details>
           <summary>Can I update the site myself?</summary>
-          <div class="a"><p>Yes. Most clients would rather text me, and that's what the Care Plan is for. If you'd rather make changes yourself, I can build your site with a simple editor where you log in and change text, prices, photos and PDFs without touching code. That's part of a Custom build.</p></div>
+          <p>Yes. Most clients would rather text me, and that's what the Care Plan is for. If you'd rather make changes yourself, I can build your site with a simple editor where you log in and change text, prices, photos and PDFs without touching code. That's part of a Custom build.</p>
         </details>
         <details>
           <summary>Do I have to get the Care Plan?</summary>
-          <div class="a"><p>No. Without it, I hand you the finished site and you take care of the hosting. If your site has an editor, I'll tell you up front what kind of hosting it needs. The Care Plan is for people who'd rather text me "we're closed Monday" and have it handled.</p></div>
+          <p>No. Without it, I hand you the finished site and you take care of the hosting. If your site has an editor, I'll tell you up front what kind of hosting it needs. The Care Plan is for people who'd rather text me "we're closed Monday" and have it handled.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="about" style="padding-block:84px">
-    <div class="wrap">
-      <div class="about r">
-        <img src="assets/ethan.jpg" alt="Ethan Gardner" width="148" height="148" loading="lazy">
+  <section class="section" id="contact">
+    <div class="wrap r">
+      <div class="about">
+        <img src="assets/ethan.jpg" alt="Ethan Gardner" width="220" height="220" loading="lazy">
         <div>
-          <div class="eyebrow">About</div>
-          <h2>I'm <em>Ethan.</em></h2>
+          <h2>I'm Ethan. Want a free mockup?</h2>
           <p>I live in McCall and I run Detail Valley, so I know what it's like to run a small business here and how much of it comes from people finding you online.</p>
+          <div class="cta">
+            <button class="btn" id="contactBtn" type="button" data-mockup>Get my free mockup</button>
+            <a class="plain" href="tel:+12083151420">or call (208) 315-1420</a>
+          </div>
         </div>
-        <a class="li" href="https://www.linkedin.com/in/ethgrd">Work history on LinkedIn ↗</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section final" id="contact">
-    <div class="wrap center">
-      <h2 class="r">Want your <em>free mockup?</em></h2>
-      <div class="r" style="--d:.08s"><ul>
-        <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Three quick questions, that's it.</li>
-        <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>Your mockup takes a few days.</li>
-        <li><span class="c"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>If you don't like it, you owe nothing.</li>
-      </ul></div>
-      <div class="cta r" style="--d:.15s"><button class="btn" id="contactBtn" type="button" data-mockup>Get my free mockup</button></div>
-      <p class="or r" style="--d:.2s">or call <a href="tel:+12083151420">(208) 315-1420</a>, or email <a href="mailto:ethan@ethgrd.com">ethan@ethgrd.com</a></p>
     </div>
   </section>
 
@@ -804,9 +452,8 @@ dialog.sheet[open]{animation:rise .3s ease-out}
 
 <footer>
   <div class="wrap">
-    <div><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 27 L11 7 L17 20 L22 10 L30 27 Z" fill="currentColor"/></svg> Ethan Gardner</a><p>Websites for local businesses.<br>McCall, Idaho</p></div>
-    <div><h4>Site</h4><ul><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#work">Work</a></li><li><a href="#questions">Questions</a></li></ul></div>
-    <div><h4>Contact</h4><ul><li><a href="tel:+12083151420">(208) 315-1420</a></li><li><a href="mailto:ethan@ethgrd.com">ethan@ethgrd.com</a></li><li><a href="https://www.linkedin.com/in/ethgrd">LinkedIn</a></li></ul></div>
+    <span>Ethan Gardner, McCall, Idaho</span>
+    <nav aria-label="Contact"><a href="tel:+12083151420">(208) 315-1420</a><a href="mailto:ethan@ethgrd.com">ethan@ethgrd.com</a><a href="https://www.linkedin.com/in/ethgrd">LinkedIn</a></nav>
   </div>
 </footer>
 
@@ -819,25 +466,21 @@ dialog.sheet[open]{animation:rise .3s ease-out}
     </div>
     <div class="steps-wrap">
       <div class="step on">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg></div>
         <h3>What's your name?</h3>
         <p>Three quick questions and I'll start on your free mockup.</p>
         <input name="name" type="text" autocomplete="name" placeholder="Your name" enterkeyhint="next">
       </div>
       <div class="step">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10M2 10l3-6h14l3 6zM10 20v-6h4v6"/></svg></div>
         <h3>What's your business?</h3>
         <p>Paste your current website too, if you have one.</p>
         <input name="biz" type="text" autocomplete="organization" placeholder="Business name or website" enterkeyhint="next">
       </div>
       <div class="step">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg></div>
         <h3>Best number to reach you?</h3>
         <p>I'll text you when your mockup is ready. No spam, ever.</p>
         <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(208) 555-0100" enterkeyhint="send">
       </div>
       <div class="step">
-        <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
         <h3>You're all set.</h3>
         <p>Hit send in your email app and I'll get back to you within a day. Or just text me at <a class="call" href="tel:+12083151420">(208) 315-1420</a>.</p>
       </div>
@@ -904,136 +547,47 @@ dialog.sheet[open]{animation:rise .3s ease-out}
 </script>
 <script>
 (() => {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // nav picks up a background once you scroll
-  const nav = $('#nav');
-  const onScroll = () => nav.classList.toggle('on', scrollY > 24);
-  onScroll(); addEventListener('scroll', onScroll, { passive: true });
-
-  // fade sections in once
-  const revealIO = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.r,.ridge').forEach((el) => revealIO.observe(el));
-
-  // animated graphics only run while visible
-  const visible = new Set();
-  const seeIO = new IntersectionObserver((es) => es.forEach((e) => {
-    e.target.classList.toggle('see', e.isIntersecting);
-    visible[e.isIntersecting ? 'add' : 'delete'](e.target);
+  // fade each section in once
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }));
-  $$('.loop').forEach((el) => seeIO.observe(el));
+  document.querySelectorAll('.r').forEach((el) => io.observe(el));
 
-  // run a list of timed frames in a loop, holding while the graphic is off screen
-  const player = (el, frames) => {
-    let i = 0, timer;
-    const tick = () => {
-      if (!visible.has(el)) { timer = setTimeout(tick, 300); return; }
-      const wait = frames[i](); i = (i + 1) % frames.length;
-      timer = setTimeout(tick, wait);
-    };
-    if (!still) tick();
-    return (n) => { clearTimeout(timer); i = n; if (still) frames[n](); else tick(); };
-  };
-
-  // ---- hero: a homepage building itself ----
+  // hero picture: a sketch turns into a homepage. Runs through the three
+  // examples once, then rests. Picking one stops the slideshow.
   const BIZ = {
-    diner: { url: 'yourbusiness.com', name: 'Sunup Diner', line: 'Breakfast all day.', a: 'Breakfast', a2: 'from $9', b: 'Lunch', b2: 'from $12', h: '6am to 2pm', t: '#7d2a1e', bg: '#fff7ea', i: '#33150f' },
-    lodge: { url: 'yourbusiness.com', name: 'Two Pines Lodge', line: 'Wake up on the water.', a: 'Cabins', a2: 'sleeps 2 to 8', b: 'Dock', b2: 'bring a boat', h: 'Desk 8 to 8', t: '#1d4a5c', bg: '#eef4f3', i: '#12303c' },
-    build: { url: 'yourbusiness.com', name: 'Snowline Builders', line: 'Homes that hold up to snow.', a: 'New homes', a2: 'start to finish', b: 'Remodels', b2: 'kitchens, decks', h: 'Mon to Fri', t: '#b4520f', bg: '#f4f2ee', i: '#24211d' },
+    diner: { name: 'Sunup Diner', line: 'Breakfast all day.', a: 'Menu', a2: 'Breakfast and lunch', h: '6am to 2pm, daily', f: 'Map and directions' },
+    lodge: { name: 'Two Pines Lodge', line: 'Wake up on the water.', a: 'Cabins', a2: 'Sleep 2 to 8', h: 'Desk open 8 to 8', f: 'Map and directions' },
+    build: { name: 'Snowline Builders', line: 'Homes that hold up to snow.', a: 'Projects', a2: 'New homes, remodels', h: 'Monday to Friday', f: 'Areas we serve' },
   };
-  const studio = $('#studio'), site = $('#site'), phone = $('#phone');
-  const setBiz = (k) => {
-    const d = BIZ[k];
-    site.dataset.biz = k;
-    $$('[data-t]', studio).forEach((el) => { el.textContent = d[el.dataset.t]; });
-    $$('.art', site).forEach((el) => el.classList.toggle('now', el.dataset.art === k));
-    $('.pic', phone).innerHTML = $('[data-art=' + k + ']', site).innerHTML;
-    phone.style.setProperty('--t', d.t); phone.style.setProperty('--b', d.bg); phone.style.setProperty('--i', d.i);
-    $$('.tabs button', studio).forEach((b) => b.setAttribute('aria-pressed', b.dataset.biz === k));
+  const mock = document.getElementById('mock');
+  const phoneArt = document.getElementById('phoneArt');
+  const picks = [...document.querySelectorAll('#pick button')];
+  let timer;
+  const show = (k) => {
+    mock.dataset.biz = k;
+    mock.querySelectorAll('[data-t]').forEach((el) => { el.textContent = BIZ[k][el.dataset.t]; });
+    mock.querySelectorAll('[data-art]').forEach((el) => el.classList.toggle('now', el.dataset.art === k));
+    phoneArt.innerHTML = mock.querySelector('[data-art=' + k + ']').innerHTML;
+    picks.forEach((b) => b.setAttribute('aria-pressed', b.dataset.biz === k));
   };
-  const rows = $$('#rows li');
-  const setStage = (n) => {
-    site.dataset.s = n;
-    rows.forEach((li, r) => {
-      const s = r < n ? 'done' : r === n ? 'busy' : '';
-      $('.st', li).className = 'st ' + s;
-      $('.st', li).textContent = { done: 'Done', busy: 'Working', '': 'Next' }[s];
-      $('.track', li).className = 'track ' + s;
-    });
+  const draw = (k, then) => {
+    clearTimeout(timer);
+    if (still) return show(k);
+    mock.classList.add('sketch');
+    timer = setTimeout(() => {
+      show(k);
+      timer = setTimeout(() => {
+        mock.classList.remove('sketch');
+        if (then) timer = setTimeout(then, 4500);
+      }, 500);
+    }, 600);
   };
-  const keys = Object.keys(BIZ);
-  setBiz('diner');
-  const heroFrames = keys.flatMap((k) => [0, 1, 2, 3, 4, 5].map((n) => () => {
-    if (n === 0) setBiz(k);
-    setStage(n);
-    return n === 5 ? 4200 : 1350;
-  }));
-  const heroGo = player(studio, heroFrames);
-  $$('.tabs button', studio).forEach((b) => b.addEventListener('click', () => {
-    const at = keys.indexOf(b.dataset.biz) * 6;
-    if (still) { setBiz(b.dataset.biz); setStage(5); } else heroGo(at);
-  }));
-
-  // ---- how it works: four scenes in step with the list ----
-  const NAMES = ['Mockup', 'Approve', 'Build', 'Live'];
-  const HIT = [1, 6, 10, 14];
-  $('#cal').innerHTML = Array.from({ length: 14 }, (_, d) => {
-    const h = HIT.indexOf(d + 1);
-    return '<span class="q' + (h < 0 ? '' : ' hit') + '" style="--n:' + (h < 0 ? d * 0.06 : 1 + h * 1.2) + '">' + (d + 1) + '</span>';
-  }).join('');
-  const stage = $('#stage'), scenes = $$('.scene-s', stage), pips = $$('.win-bar i', stage), stepBtns = $$('#steps button');
-  const show = (n) => {
-    scenes.forEach((s, k) => { s.classList.toggle('on', k === n); s.classList.toggle('past', k < n); });
-    pips.forEach((p, k) => p.classList.toggle('on', k === n));
-    stepBtns.forEach((b, k) => b.setAttribute('aria-current', k === n));
-    $('#stageName').textContent = 'Step ' + (n + 1) + ' · ' + NAMES[n];
-    return 4600;
-  };
-  const stepGo = player(stage, [0, 1, 2, 3].map((n) => () => show(n)));
-  if (still) show(0);
-  stepBtns.forEach((b, n) => b.addEventListener('click', () => stepGo(n)));
-
-  // ---- google: type the search, drop the pin, tick the rows ----
-  const g = $('#gmock'), gq = $('#gq'), gl = $$('.g-list li', g), Q = 'diner near me';
-  const flash = (n) => () => { gl.forEach((li, k) => { li.classList.toggle('flash', k === n); li.style.opacity = k <= n ? 1 : ''; }); return 750; };
-  player(g, [
-    () => { g.classList.add('wait'); gl.forEach((li) => { li.style.opacity = ''; }); gq.textContent = ''; return 700; },
-    ...[...Q].map((_, n) => () => { gq.textContent = Q.slice(0, n + 1); return 85; }),
-    () => 450,
-    () => { g.classList.remove('wait'); gl.forEach((li) => { li.style.opacity = .35; }); return 700; },
-    ...gl.map((_, n) => flash(n)),
-    () => { gl.forEach((li) => li.classList.remove('flash')); return 5000; },
-  ]);
-
-  // ---- one-page plan: pay once or $0 down ----
-  const PAY = {
-    once: ['$750', 'once', 'For shops, restaurants, trades, and anyone who just needs to be found.'],
-    mo: ['$125', '/month, 12 months', '$0 down, with the care plan included. After 12 months it\'s $50/month, if you want to keep the plan.'],
-  };
-  $$('[data-pay]').forEach((b) => b.addEventListener('click', () => {
-    const [p, s, f] = PAY[b.dataset.pay];
-    $('#p1').textContent = p; $('#p1s').textContent = s; $('#p1f').textContent = f;
-    $$('[data-pay]').forEach((x) => x.setAttribute('aria-pressed', x === b));
-  }));
-
-  // ---- faq: animate open and closed ----
-  if (!still) $$('#faq details').forEach((d) => {
-    const a = $('.a', d);
-    let run;
-    $('summary', d).addEventListener('click', (e) => {
-      e.preventDefault();
-      const opening = !d.open || d.classList.contains('shut');
-      const from = d.open ? a.offsetHeight : 0;
-      if (run) run.cancel();
-      d.open = true; d.classList.toggle('shut', !opening);
-      run = a.animate({ height: [from + 'px', (opening ? a.scrollHeight : 0) + 'px'], opacity: [opening ? 0 : 1, opening ? 1 : 0] }, { duration: 250, easing: 'ease-out' });
-      run.onfinish = () => { run = null; if (!opening) { d.open = false; d.classList.remove('shut'); } };
-    });
-  });
+  show('diner');
+  if (!still) draw('diner', () => draw('lodge', () => draw('build', () => draw('diner'))));
+  picks.forEach((b) => b.addEventListener('click', () => draw(b.dataset.biz)));
 })();
 </script>
 </body>
