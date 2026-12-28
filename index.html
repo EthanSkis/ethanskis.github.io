@@ -353,11 +353,23 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .about .cta{justify-content:flex-start;margin-top:26px}
 @media(max-width:640px){.about{grid-template-columns:minmax(0,1fr);gap:26px}.about img{width:120px;height:120px}.about .cta{align-items:center}}
 
-footer{border-top:1px solid var(--hair);padding:30px 0 40px;font-size:15px}
+/* pine hills behind the closing section, running into the footer */
+#contact{position:relative;overflow:hidden;background:var(--accent);color:#d5e6dd;padding:120px 0 150px}
+#contact .wrap{position:relative}
+#contact h2,#contact .plain{color:#fff}
+#contact .plain{border-color:rgba(255,255,255,.4)}
+#contact .plain:hover{border-color:#fff}
+#contact .btn{background:#fff;color:#154a34}
+#contact .btn:hover{background:var(--soft)}
+.hills{position:absolute;left:0;bottom:-1px;width:100%;height:58%;fill:#194f38}
+@media(max-width:640px){#contact{padding:76px 0 110px}.hills{width:190%;left:-45%;height:42%}}
+#contact :focus-visible,footer :focus-visible{outline-color:#fff}
+
+footer{background:#194f38;color:#b9d3c6;padding:26px 0 38px;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px}
 footer nav{display:flex;flex-wrap:wrap;gap:10px 28px}
-footer a{color:var(--body);text-decoration:none}
-footer a:hover{color:var(--ink)}
+footer a{color:#e6f1eb;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
 
 /* ---------- mockup request dialog ---------- */
 dialog.sheet{border:0;margin:auto;width:min(100vw,430px);max-width:100vw;max-height:100dvh;background:#fff;color:var(--body);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.25);overflow:hidden}
@@ -650,6 +662,7 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
   </section>
 
   <section class="section" id="contact">
+    <svg class="hills" viewBox="0 0 1200 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 190L150 90 260 160 430 40 590 170 700 110 860 200 1010 100 1200 190V250H0Z"/></svg>
     <div class="wrap r">
       <div class="about">
         <img src="assets/ethan.jpg" alt="Ethan Gardner" width="220" height="220" loading="lazy">
