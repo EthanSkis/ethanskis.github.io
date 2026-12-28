@@ -11,14 +11,14 @@
 <meta property="og:url" content="https://ethgrd.com/">
 <meta property="og:site_name" content="Ethan Gardner">
 <meta property="og:title" content="Ethan Gardner · Web Design in McCall, Idaho">
-<meta property="og:description" content="Local web design in Valley County, Idaho. Free homepage mockup first, flat pricing, and you own your domain.">
-<meta property="og:image" content="https://ethgrd.com/assets/og-image.png">
+<meta property="og:description" content="Local web design in McCall, New Meadows and Cascade, Idaho. Free homepage mockup first, flat pricing, and you own your domain.">
+<meta property="og:image" content="https://ethgrd.com/assets/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ethan Gardner: websites for local Valley County businesses. Sites from $750.">
+<meta property="og:image:alt" content="Ethan Gardner: websites for McCall, New Meadows and Cascade businesses. Free homepage mockup first.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 27 L11 7 L17 20 L22 10 L30 27 Z' fill='%234f7f1f'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M2 27 L11 7 L17 20 L22 10 L30 27 Z' fill='%231d5b41'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
@@ -32,8 +32,8 @@
   --ink:#111110;
   --body:#5e5e5b;
   --hair:rgba(0,0,0,.1);
-  --accent:#4f7f1f;
-  --soft:#e8f3d7;
+  --accent:#1d5b41;
+  --soft:#dfeee6;
   --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
 }
 
@@ -61,7 +61,7 @@ h2{font-size:clamp(29px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em}
   background:var(--accent);color:#fff;font-size:16px;font-weight:500;text-decoration:none;
   transition:background-color .15s;
 }
-.btn:hover{background:#3d6317}
+.btn:hover{background:#144331}
 .btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .btn.line:hover{background:var(--alt)}
 .plain{color:var(--ink);font-weight:500;text-decoration:none;border-bottom:1px solid var(--hair);padding-bottom:2px;transition:border-color .15s}
@@ -101,7 +101,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 /* the sweep: the next site is drawn over the last one, then its parts land */
 .mock.turn .look.on{animation:sweep .95s cubic-bezier(.7,0,.2,1) both}
 .mock.turn .phone .look.on{animation:sweep-up .8s cubic-bezier(.7,0,.2,1) .3s both}
-.edge{position:absolute;z-index:3;top:0;bottom:0;left:-4px;width:4px;background:#7ab833;box-shadow:0 0 22px 5px rgba(122,184,51,.55);opacity:0}
+.edge{position:absolute;z-index:3;top:0;bottom:0;left:-4px;width:4px;background:#3c9b6c;box-shadow:0 0 22px 5px rgba(60,155,108,.55);opacity:0}
 .mock.turn .edge{animation:edge .95s cubic-bezier(.7,0,.2,1) both}
 .mock.turn .look.on .q{animation:land .55s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:var(--at)}
 @keyframes sweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -166,8 +166,8 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .pick{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:54px;font-size:15px}
 .pick button{position:relative;overflow:hidden;height:42px;padding:0 20px;border-radius:999px;font-weight:500;transition:background-color .2s,color .2s}
 .pick button:hover{color:var(--ink)}
-.pick [aria-pressed=true]{background:var(--soft);color:#2c480c}
-.pick button i{position:absolute;inset:0;background:#cfe6ab;transform:scaleX(0);transform-origin:left}
+.pick [aria-pressed=true]{background:var(--soft);color:#103a29}
+.pick button i{position:absolute;inset:0;background:#b5dac7;transform:scaleX(0);transform-origin:left}
 .pick [aria-pressed=true] i{animation:fill 6s linear both}
 .pick u{position:relative;text-decoration:none}
 @keyframes fill{to{transform:none}}
@@ -211,13 +211,13 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 /* ---------- animated windows (how it works, google) ---------- */
 .win{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
 .win-bar{display:flex;align-items:center;gap:10px;height:50px;padding:0 20px;background:var(--alt);border-bottom:1px solid var(--hair);font-size:15px;font-weight:500;color:var(--ink)}
-.live{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#7ab833}
+.live{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#3c9b6c}
 .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.6;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
 .pips{display:flex;gap:6px;margin-left:auto}
 .pips i{width:24px;height:6px;border-radius:9px;background:#dededa;transition:background-color .3s}
-.pips i.on{background:#7ab833}
-.scrub .pips i{background:linear-gradient(90deg,#7ab833 var(--p,0%),#dededa 0);transition:none}
+.pips i.on{background:#3c9b6c}
+.scrub .pips i{background:linear-gradient(90deg,#3c9b6c var(--p,0%),#dededa 0);transition:none}
 .ck{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;flex:none}
 
 /* ---------- steps ---------- */
@@ -241,7 +241,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .mini .url{color:var(--body)}
 .mini.sm{width:74%}
 .mini .url{height:32px;font-size:12px}
-.mini .url em{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--soft);color:#35560f;font-style:normal;font-weight:500}
+.mini .url em{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--soft);color:#154a34;font-style:normal;font-weight:500}
 .mini .pic{position:relative;overflow:hidden;height:176px;background:#c8391f}
 .mini.sm .pic{height:138px}
 .mini .pic svg{position:absolute;inset:0;width:100%;height:100%}
@@ -261,7 +261,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .stamp{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:500}
 .scene:is(.on,.scrub *) .stamp{animation:wipe .5s ease-out 1.9s both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.tag{align-self:center;padding:5px 14px;border-radius:99px;background:var(--soft);color:#35560f;font-size:14px;font-weight:500}
+.tag{align-self:center;padding:5px 14px;border-radius:99px;background:var(--soft);color:#154a34;font-size:14px;font-weight:500}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr);gap:22px}.stage{order:-1}}
 /* scroll-driven version: the section pins and scrolling plays it both ways */
 .scrub{padding:0}
@@ -308,7 +308,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .plan ul{list-style:none;display:grid;gap:8px;margin-top:20px;padding-top:20px;border-top:1px solid var(--hair);font-size:16px;color:var(--ink)}
 .plan li{position:relative;padding-left:26px}
 .plan li::before{content:"";position:absolute;left:2px;top:.36em;width:13px;height:7px;border:solid var(--accent);border-width:0 0 2px 2px;transform:rotate(-45deg)}
-.care{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 52px;align-items:center;margin-top:20px;border-radius:14px;background:var(--soft);padding:28px 30px;font-size:16px;color:#43523a}
+.care{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 52px;align-items:center;margin-top:20px;border-radius:14px;background:var(--soft);padding:28px 30px;font-size:16px;color:#36503f}
 .care .price{font-size:34px}.care .price small{color:inherit}
 .terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 40px;margin-top:40px;font-size:16px}
 .terms b{display:block;margin-bottom:3px;font-weight:600;color:var(--ink)}
@@ -327,7 +327,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .g li b{font-weight:500;color:var(--ink)}
 .g li span:last-child{margin-left:auto;transition:opacity .3s}
 .tick{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--accent);transition:background-color .5s,color .5s}
-.g-end{padding:13px 20px;border-top:1px solid var(--hair);background:var(--soft);color:#35560f;font-size:15px;font-weight:500;text-align:center;transition:background-color .5s,color .5s}
+.g-end{padding:13px 20px;border-top:1px solid var(--hair);background:var(--soft);color:#154a34;font-size:15px;font-weight:500;text-align:center;transition:background-color .5s,color .5s}
 /* before each piece is filled in */
 .g li.todo .tick{background:#efefec;color:transparent}
 .g li.todo span:last-child{opacity:0}
@@ -390,7 +390,7 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
 .trap,.big[hidden]{display:none}
 .step p a{white-space:nowrap}
 .big{margin-top:18px;height:52px;border-radius:999px;background:var(--accent);color:#fff;font-size:17px;font-weight:500;transition:background-color .15s,opacity .2s}
-.big:hover{background:#3d6317}
+.big:hover{background:#144331}
 .big:disabled{opacity:.35;cursor:default}
 .sh-fine{margin-top:12px;text-align:center;font-size:14px}
 
@@ -602,7 +602,7 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
           <rect width="480" height="140" fill="#eef1e8"/><path d="M0 0H150C172 38 122 62 88 74S20 92 0 88Z" fill="#cfe3e6"/>
           <g fill="none" stroke="#fff" stroke-width="10"><path d="M176-5C158 56 236 76 256 150M-5 122C118 114 204 104 304 62S440 28 490 32"/></g>
           <g fill="none" stroke="#fff" stroke-width="4"><path d="M304-5L334 145M396-5L406 145M256 106L490 92M198 28L490 -2"/></g>
-          <g class="g-pin"><path d="M308 76c-16-18-19-25-19-33a19 19 0 0 1 38 0c0 8-3 15-19 33z" fill="#4f7f1f"/><circle cx="308" cy="43" r="6.500" fill="#fff"/></g>
+          <g class="g-pin"><path d="M308 76c-16-18-19-25-19-33a19 19 0 0 1 38 0c0 8-3 15-19 33z" fill="#1d5b41"/><circle cx="308" cy="43" r="6.500" fill="#fff"/></g>
         </svg>
         <div class="g-in"><b>Sunup Diner</b><span>Diner in McCall</span></div>
         <ul>
