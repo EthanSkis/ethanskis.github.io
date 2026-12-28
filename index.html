@@ -124,7 +124,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .menu span{position:relative;align-self:center;height:38px;line-height:38px}
 .menu b{margin-left:8px;color:#c8391f;font-weight:600}
 .phone .diner .scene-d{inset:0 0 84px}
-:is(.phone,.mini) .sign{display:none}
+.phone .sign{display:none}
 .phone .diner .big-t{inset:30px 8px auto;font-size:27px;text-shadow:0 2px 0 #7d1f10}
 .phone .diner .tap{position:absolute;inset:auto 0 0;height:84px;padding:0;border-radius:0;background:#ffc83d;color:#3a120b;font-size:16px;line-height:76px}
 
@@ -208,95 +208,34 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .card .go a::before{content:"";position:absolute;inset:0}
 @media(max-width:760px){.work{grid-template-columns:minmax(0,1fr)}}
 
-/* ---------- animated windows (how it works, google) ---------- */
+/* ---------- window frame and live dot ---------- */
 .win{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
 .win-bar{display:flex;align-items:center;gap:10px;height:50px;padding:0 20px;background:var(--alt);border-bottom:1px solid var(--hair);font-size:15px;font-weight:500;color:var(--ink)}
 .live{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#3c9b6c}
 .live::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;opacity:.6;animation:ping 1.6s cubic-bezier(0,0,.2,1) infinite}
 @keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
-.pips{display:flex;gap:6px;margin-left:auto}
-.pips i{width:24px;height:6px;border-radius:9px;background:#dededa;transition:background-color .3s}
-.pips i.on{background:#3c9b6c}
-.scrub .pips i{background:linear-gradient(90deg,#3c9b6c var(--p,0%),#dededa 0);transition:none}
 .ck{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;flex:none}
 
-/* ---------- steps ---------- */
-.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px;align-items:center;margin-top:36px}
+/* ---------- steps: bullets joined by a dotted line that fills as you scroll ---------- */
+.path{position:relative}
 .steps{list-style:none}
-.steps li+li{border-top:1px solid var(--hair)}
-.steps button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:0 18px;width:100%;padding:20px 0;text-align:left;font-size:16px}
-.steps i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--alt);color:var(--body);font-style:normal;font-size:15px;font-weight:600;transition:background-color .3s,color .3s}
-.steps [aria-current=true] i{background:var(--accent);color:#fff}
-.steps b{display:block;margin:3px 0;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.01em}
-.stage{position:relative;height:456px}
-.scene{position:absolute;inset:50px 0 0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;background:radial-gradient(circle,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/20px 20px,#fcfcfb}
-.scene.on{opacity:1;transform:none}
-.scene.past{transform:translateY(-8px)}
-.scene:is(.on,.scrub *) .q{animation:rise .45s ease-out both;animation-delay:var(--at)}
-@keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.sms{align-self:flex-start;max-width:80%;padding:10px 15px;border-radius:19px;background:#e9e9e6;color:var(--ink);font-size:15px;line-height:1.4}
-.sms.you{align-self:flex-end;background:var(--accent);color:#fff}
-/* small version of the example homepage */
-.mini{position:relative;width:100%;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#fff;box-shadow:var(--shadow);color:#fff1d6}
-.mini .url{color:var(--body)}
-.mini.sm{width:74%}
-.mini .url{height:32px;font-size:12px}
-.mini .url em{margin-left:auto;padding:2px 10px;border-radius:99px;background:var(--soft);color:#154a34;font-style:normal;font-weight:500}
-.mini .pic{position:relative;overflow:hidden;height:176px;background:#c8391f}
-.mini.sm .pic{height:138px}
-.mini .pic svg{position:absolute;inset:0;width:100%;height:100%}
-.mini .txt{position:absolute;left:18px;top:15px;right:20px}
-.mini .txt b{display:block;font-size:22px;line-height:1.05;text-shadow:0 2px 0 #7d1f10}
-.mini .tap{margin-top:11px;padding:7px 11px;font-size:12px;background:#ffc83d;color:#3a120b;transform-origin:left top}
-.scene:is(.on,.scrub *) .grow{animation:grow .5s cubic-bezier(.3,1.4,.5,1) 2.1s both}
-.grow{transform:scale(1.32)}
-@keyframes grow{from{transform:none}}
-.bar-note{overflow:hidden;height:34px;line-height:34px;text-align:center;background:#3a120b;color:#fff1d6;font-size:14px;font-weight:500}
-.scene:is(.on,.scrub *) .bar-note{animation:open .45s ease-out 2s both}
-@keyframes open{from{height:0}}
-.doc{width:100%;max-width:350px;margin:0 auto;padding:22px 24px 24px;border:1px solid var(--hair);border-radius:12px;background:#fff;box-shadow:var(--shadow)}
-.doc h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
-.doc div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}
-.doc div b{font-weight:600;color:var(--ink)}
-.stamp{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:500}
-.scene:is(.on,.scrub *) .stamp{animation:wipe .5s ease-out 1.9s both}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.tag{align-self:center;padding:5px 14px;border-radius:99px;background:var(--soft);color:#154a34;font-size:14px;font-weight:500}
-@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr);gap:22px}.stage{order:-1}}
-/* scroll-driven version: the section pins and scrolling plays it both ways */
-.scrub{padding:0}
-.stage{isolation:isolate}
-.scene{border-radius:0 0 15px 15px}
-.scrub .track{height:calc(100svh + 115svh)}
-.scrub .pin{position:sticky;top:66px;height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center}
-.scrub .stage{height:min(456px,100svh - 210px)}
-.scrub .scene *{animation-play-state:paused!important}
-.scene>*{zoom:var(--z,1)}
-@media(max-width:860px){
-  /* the heading slides away under the header, then the window holds */
-  .scrub{padding-top:68px}
-  .scrub .pin{top:12px;height:calc(100svh - 12px);justify-content:flex-start}
-  .scrub .pin h2{height:54px;flex:none}
-  .scrub .how{margin-top:16px;gap:18px}
-  .scrub .stage{height:min(420px,100svh - 236px)}
-  .scrub .steps{display:grid}
-  .scrub .steps li{grid-area:1/1;border:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-  .scrub .steps li:has([aria-current=true]){opacity:1;visibility:visible}
-  .scrub .steps button{padding:0}
-}
-@media(min-width:861px) and (max-height:740px){
-  .scrub .how{margin-top:16px}
-  .scrub .steps button{padding:12px 0}
-  .scrub .stage{height:min(430px,100svh - 190px)}
-}
-/* tall tablets have room for the whole list */
-@media(max-width:860px) and (min-height:940px){
-  .scrub .steps{display:block}
-  .scrub .steps li{opacity:1;visibility:visible}
-  .scrub .steps li+li{border-top:1px solid var(--hair)}
-  .scrub .steps button{padding:14px 0}
-}
-@media(max-width:480px){.stage{height:420px}.scene{padding:16px}.mini.sm{width:86%}.pips i{width:16px}.mini .txt b{font-size:19px}}
+.steps li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 24px;padding-bottom:46px}
+.steps li:last-child{padding-bottom:0}
+.steps i{position:relative;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px #fff;color:#fff;font-style:normal;font-size:17px;font-weight:600}
+.steps i::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:#3c9b6c;opacity:0}
+.steps b{display:block;margin:7px 0 4px;color:var(--ink);font-size:21px;font-weight:600;letter-spacing:-.02em}
+.steps p{max-width:48ch}
+.steps li:not(:last-child)::before,.steps li:not(:last-child)::after{content:"";position:absolute;left:19px;top:22px;width:6px;height:100%;background:radial-gradient(circle,#c4c4bf 1.7px,transparent 2.1px) 0 0/6px 11px repeat-y}
+.steps li:not(:last-child)::after{background-image:radial-gradient(circle,#3c9b6c 2.4px,transparent 2.8px);clip-path:inset(0 0 calc(100% - var(--f,100%)) 0)}
+.path .live{position:absolute;z-index:1;left:16px;top:16px;width:12px;height:12px;opacity:0}
+/* before the line reaches a step */
+.draw .steps i{transition:background-color .3s,color .3s,scale .45s cubic-bezier(.3,1.7,.5,1)}
+.draw .steps li:not(.lit) i{background:#eeeeeb;color:var(--body);scale:.88}
+.draw .steps li.lit i::after{animation:ring .8s ease-out}
+.draw .steps b{transition:color .3s}
+.draw .steps li:not(.lit) b{color:var(--body)}
+.draw .live.go{opacity:1}
+@keyframes ring{from{opacity:.55;transform:none}to{opacity:0;transform:scale(1.9)}}
 
 /* ---------- pricing ---------- */
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:44px}
@@ -532,45 +471,18 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
   </section>
 
   <section class="section" id="how">
-    <div class="track"><div class="wrap pin">
+    <div class="wrap faq-grid">
       <h2>How it works</h2>
-      <div class="how">
-        <ol class="steps" id="steps">
-          <li><button type="button"><i>1</i><span><b>Free mockup</b>Tell me about your business and I'll design your homepage. No cost, no commitment.</span></button></li>
-          <li><button type="button"><i>2</i><span><b>You approve</b>We agree on the pages and the price in writing before any work starts.</span></button></li>
-          <li><button type="button"><i>3</i><span><b>I build it</b>Usually 1 to 2 weeks, with two rounds of revisions so it looks the way you want.</span></button></li>
-          <li><button type="button"><i>4</i><span><b>It goes live</b>On a domain registered in your name. With the Care Plan, small changes later are a text away.</span></button></li>
+      <div class="path" id="path">
+        <span class="live" aria-hidden="true"></span>
+        <ol class="steps">
+          <li><i aria-hidden="true">1</i><div><b>Free mockup</b><p>Tell me about your business and I'll design your homepage. No cost, no commitment.</p></div></li>
+          <li><i aria-hidden="true">2</i><div><b>You approve</b><p>We agree on the pages and the price in writing before any work starts.</p></div></li>
+          <li><i aria-hidden="true">3</i><div><b>I build it</b><p>Usually 1 to 2 weeks, with two rounds of revisions so it looks the way you want.</p></div></li>
+          <li><i aria-hidden="true">4</i><div><b>It goes live</b><p>On a domain registered in your name. With the Care Plan, small changes later are a text away.</p></div></li>
         </ol>
-        <div class="win stage" id="stage" aria-hidden="true">
-          <div class="win-bar"><i class="live"></i><span id="stageName">Free mockup</span><span class="pips"><i class="on"></i><i></i><i></i><i></i></span></div>
-          <div class="scene on">
-            <div class="sms you q" style="--at:.3s">Hi Ethan, I run the Sunup Diner. Can I get a mockup?</div>
-            <div class="sms q" style="--at:1.3s">Sure thing. Here's your homepage:</div>
-            <div class="q" style="--at:1.9s"><div class="mini sm"><div class="url"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="pic"><svg data-copy="diner" viewBox="-70 90 660 278" preserveAspectRatio="xMaxYMax slice"></svg><div class="txt"><b class="slab">Breakfast all day.</b><span class="tap">Call (208) 555-0142</span></div></div></div></div>
-          </div>
-          <div class="scene">
-            <div class="doc">
-              <h3>Our agreement</h3>
-              <div class="q" style="--at:.3s"><span>Site</span><b>One page</b></div>
-              <div class="q" style="--at:.6s"><span>Price</span><b>$750</b></div>
-              <div class="q" style="--at:.9s"><span>To start</span><b>$375</b></div>
-              <div class="q" style="--at:1.2s"><span>When it's live</span><b>$375</b></div>
-              <span class="stamp"><svg class="ck" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> You approved</span>
-            </div>
-          </div>
-          <div class="scene">
-            <div class="mini "><div class="url"><i></i><i></i><i></i><span>yourbusiness.com</span></div><div class="pic"><svg data-copy="diner" viewBox="-70 90 660 278" preserveAspectRatio="xMaxYMax slice"></svg><div class="txt"><b class="slab">Breakfast all day.</b><span class="tap grow">Call (208) 555-0142</span></div></div></div>
-            <div class="sms you q" style="--at:.7s">Can the phone number be bigger?</div>
-            <div class="tag q" style="--at:2.7s">Revision 1 of 2, done</div>
-          </div>
-          <div class="scene">
-            <div class="mini "><div class="url"><i></i><i></i><i></i><span>yourbusiness.com</span><em>Live</em></div><div class="bar-note">Closed this Monday</div><div class="pic"><svg data-copy="diner" viewBox="-70 90 660 278" preserveAspectRatio="xMaxYMax slice"></svg><div class="txt"><b class="slab">Breakfast all day.</b><span class="tap">Call (208) 555-0142</span></div></div></div>
-            <div class="sms you q" style="--at:.6s">Hey, we're closed Monday</div>
-            <div class="sms q" style="--at:2.6s">Done. It's on your site.</div>
-          </div>
-        </div>
       </div>
-    </div></div>
+    </div>
   </section>
 
   <section class="section alt" id="pricing">
@@ -868,86 +780,31 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
   sync();
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.3 }).observe(mock);
 
-  // how it works: the section pins under the header and scrolling plays the
-  // four scenes, forward on the way down and backward on the way up.
-  // Reduced motion and very short windows get a plain list to tap through.
-  const how = document.getElementById('how');
-  const track = how.querySelector('.track'), pin = how.querySelector('.pin');
-  const stage = document.getElementById('stage'), stageName = document.getElementById('stageName');
-  const scenes = [...stage.querySelectorAll('.scene')];
-  const pips = [...stage.querySelectorAll('.pips i')];
-  const steps = [...document.querySelectorAll('#steps button')];
-  const N = scenes.length;
-  const clamp = (v) => Math.min(1, Math.max(0, v));
-  let step = -1, clips = [], target = 0, pos = 0, frame = 0;
-
-  const setStep = (n) => {
-    if (n === step) return;
-    step = n;
-    scenes.forEach((el, k) => { el.classList.toggle('on', k === n); el.classList.toggle('past', k < n); });
-    pips.forEach((el, k) => el.classList.toggle('on', k === n));
-    steps.forEach((el, k) => el.setAttribute('aria-current', k === n));
-    stageName.textContent = steps[n].querySelector('b').textContent;
-  };
-
-  // pos counts steps: 1.5 is halfway through step two
-  const render = () => {
-    setStep(Math.min(N - 1, Math.max(0, Math.floor(pos))));
-    clips.forEach(({ anims, end }, k) => {
-      // step one starts playing just before the section pins
-      const t = k ? pos - k : (pos + 0.6) / 1.6;
-      anims.forEach((a) => { a.currentTime = clamp(t / 0.8) * end; });
-      pips[k].style.setProperty('--p', clamp(pos - k) * 100 + '%');
-    });
-  };
-  const span = () => track.offsetHeight - pin.offsetHeight;
-  const pinTop = () => parseFloat(getComputedStyle(pin).top);
-  const read = () => { target = (pinTop() - track.getBoundingClientRect().top) / span() * N; };
-  const ease = () => {
-    const gap = target - pos;
-    pos = Math.abs(gap) < 0.002 ? target : pos + gap * 0.2; // smooths out mouse wheel jumps
-    render();
-    frame = pos === target ? 0 : requestAnimationFrame(ease);
-  };
-  const onScrub = () => { read(); if (!frame) frame = requestAnimationFrame(ease); };
-
-  // shrink the scenes to fit when the window is short
-  const fit = () => {
-    stage.style.setProperty('--z', 1);
-    const cs = getComputedStyle(scenes[0]);
-    const room = scenes[0].clientHeight - parseFloat(cs.paddingTop) * 2;
-    const need = Math.max(...scenes.map((el) => [...el.children].reduce((h, c) => h + c.offsetHeight, 0) + parseFloat(cs.rowGap) * (el.children.length - 1)));
-    stage.style.setProperty('--z', Math.min(1, room / need));
-  };
-
-  const roomy = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 600px), (prefers-reduced-motion: no-preference) and (max-width: 860px) and (min-height: 500px)');
-  const setMode = () => {
-    const on = roomy.matches;
-    how.classList.toggle('scrub', on);
-    removeEventListener('scroll', onScrub);
-    clips = [];
-    if (on) {
-      clips = scenes.map((el) => {
-        const anims = el.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation);
-        anims.forEach((a) => a.pause());
-        return { anims, end: Math.max(...anims.map((a) => a.effect.getComputedTiming().endTime)) };
+  // how it works: a live dot runs down the dotted line as you scroll and
+  // lights each step it reaches. Scrolling back up undoes it.
+  const path = document.getElementById('path');
+  if (!still) {
+    const dot = path.querySelector('.live'), steps = [...path.querySelectorAll('li')];
+    let y = null, frame = 0;
+    const draw = () => {
+      // the line's end sits two thirds of the way down the screen
+      const goal = innerHeight * 0.66 - path.getBoundingClientRect().top - 22;
+      y = y === null || Math.abs(goal - y) < 0.5 ? goal : y + (goal - y) * 0.18;
+      const end = steps[steps.length - 1].offsetTop;
+      steps.forEach((li) => {
+        li.classList.toggle('lit', y >= li.offsetTop);
+        li.style.setProperty('--f', Math.min(1, Math.max(0, (y - li.offsetTop) / li.offsetHeight)) * 100 + '%');
       });
-      read(); pos = target; render();
-      addEventListener('scroll', onScrub, { passive: true });
-    }
-    fit();
-  };
-  setStep(0);
-  setMode();
-  roomy.addEventListener('change', setMode);
-  addEventListener('resize', () => { fit(); if (clips.length) onScrub(); });
-  document.fonts.ready.then(fit);
-  steps.forEach((b, n) => b.addEventListener('click', () => {
-    if (!clips.length) return setStep(n);
-    // land where this step has finished playing
-    const top = track.getBoundingClientRect().top + scrollY - pinTop();
-    scrollTo({ top: top + span() * (n + 0.85) / N });
-  }));
+      dot.classList.toggle('go', y > 0 && y < end);
+      dot.style.transform = 'translateY(' + Math.min(end, Math.max(0, y)) + 'px)';
+      frame = y === goal ? 0 : requestAnimationFrame(draw);
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    path.classList.add('draw');
+    draw();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+  }
 
   // google: the listing fills in once, the first time it's seen
   const g = document.getElementById('gmock'), gEnd = document.getElementById('gEnd');
