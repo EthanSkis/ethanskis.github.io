@@ -215,6 +215,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .pips{display:flex;gap:6px;margin-left:auto}
 .pips i{width:24px;height:6px;border-radius:9px;background:#dededa;transition:background-color .3s}
 .pips i.on{background:#7ab833}
+.scrub .pips i{background:linear-gradient(90deg,#7ab833 var(--p,0%),#dededa 0);transition:none}
 .ck{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;flex:none}
 
 /* ---------- steps ---------- */
@@ -229,7 +230,7 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .scene{position:absolute;inset:50px 0 0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;background:radial-gradient(circle,rgba(0,0,0,.07) 1px,transparent 1px) 0 0/20px 20px,#fcfcfb}
 .scene.on{opacity:1;transform:none}
 .scene.past{transform:translateY(-8px)}
-.scene.on .q{animation:rise .45s ease-out both;animation-delay:var(--at)}
+.scene:is(.on,.scrub *) .q{animation:rise .45s ease-out both;animation-delay:var(--at)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .sms{align-self:flex-start;max-width:80%;padding:10px 15px;border-radius:19px;background:#e9e9e6;color:var(--ink);font-size:15px;line-height:1.4}
 .sms.you{align-self:flex-end;background:var(--accent);color:#fff}
@@ -245,21 +246,54 @@ h1{font-size:clamp(39px,6vw,68px);line-height:1.05;letter-spacing:-.04em;max-wid
 .mini .txt{position:absolute;left:18px;top:15px;right:20px}
 .mini .txt b{display:block;font-size:22px;line-height:1.05;text-shadow:0 2px 0 #7d1f10}
 .mini .tap{margin-top:11px;padding:7px 11px;font-size:12px;background:#ffc83d;color:#3a120b;transform-origin:left top}
-.scene.on .grow{animation:grow .5s cubic-bezier(.3,1.4,.5,1) 2.1s both}
+.scene:is(.on,.scrub *) .grow{animation:grow .5s cubic-bezier(.3,1.4,.5,1) 2.1s both}
 .grow{transform:scale(1.32)}
 @keyframes grow{from{transform:none}}
 .bar-note{overflow:hidden;height:34px;line-height:34px;text-align:center;background:#3a120b;color:#fff1d6;font-size:14px;font-weight:500}
-.scene.on .bar-note{animation:open .45s ease-out 2s both}
+.scene:is(.on,.scrub *) .bar-note{animation:open .45s ease-out 2s both}
 @keyframes open{from{height:0}}
 .doc{width:100%;max-width:350px;margin:0 auto;padding:22px 24px 24px;border:1px solid var(--hair);border-radius:12px;background:#fff;box-shadow:var(--shadow)}
 .doc h3{font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .doc div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:15px}
 .doc div b{font-weight:600;color:var(--ink)}
 .stamp{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:500}
-.scene.on .stamp{animation:wipe .5s ease-out 1.9s both}
+.scene:is(.on,.scrub *) .stamp{animation:wipe .5s ease-out 1.9s both}
 @keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 .tag{align-self:center;padding:5px 14px;border-radius:99px;background:var(--soft);color:#35560f;font-size:14px;font-weight:500}
 @media(max-width:860px){.how{grid-template-columns:minmax(0,1fr);gap:22px}.stage{order:-1}}
+/* scroll-driven version: the section pins and scrolling plays it both ways */
+.scrub{padding:0}
+.stage{isolation:isolate}
+.scene{border-radius:0 0 15px 15px}
+.scrub .track{height:calc(100svh + 230svh)}
+.scrub .pin{position:sticky;top:66px;height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center}
+.scrub .stage{height:min(456px,100svh - 210px)}
+.scrub .scene *{animation-play-state:paused!important}
+.scene>*{zoom:var(--z,1)}
+@media(max-width:860px){
+  /* the heading slides away under the header, then the window holds */
+  .scrub{padding-top:68px}
+  .scrub .pin{top:12px;height:calc(100svh - 12px);justify-content:flex-start}
+  .scrub .pin h2{height:54px;flex:none}
+  .scrub .how{margin-top:16px;gap:18px}
+  .scrub .stage{height:min(420px,100svh - 236px)}
+  .scrub .steps{display:grid}
+  .scrub .steps li{grid-area:1/1;border:0;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .scrub .steps li:has([aria-current=true]){opacity:1;visibility:visible}
+  .scrub .steps button{padding:0}
+}
+@media(min-width:861px) and (max-height:740px){
+  .scrub .how{margin-top:16px}
+  .scrub .steps button{padding:12px 0}
+  .scrub .stage{height:min(430px,100svh - 190px)}
+}
+/* tall tablets have room for the whole list */
+@media(max-width:860px) and (min-height:940px){
+  .scrub .steps{display:block}
+  .scrub .steps li{opacity:1;visibility:visible}
+  .scrub .steps li+li{border-top:1px solid var(--hair)}
+  .scrub .steps button{padding:14px 0}
+}
 @media(max-width:480px){.stage{height:420px}.scene{padding:16px}.mini.sm{width:86%}.pips i{width:16px}.mini .txt b{font-size:19px}}
 
 /* ---------- pricing ---------- */
@@ -468,7 +502,7 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
   </section>
 
   <section class="section" id="how">
-    <div class="wrap r">
+    <div class="track"><div class="wrap pin">
       <h2>How it works</h2>
       <div class="how">
         <ol class="steps" id="steps">
@@ -506,7 +540,7 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
           </div>
         </div>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="section alt" id="pricing">
@@ -764,26 +798,86 @@ dialog.sheet::backdrop{background:rgba(17,17,16,.45)}
   sync();
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; sync(); }, { threshold: 0.3 }).observe(mock);
 
-  // how it works: scenes advance with the list while on screen.
-  // Choosing a step stops the slideshow on it.
-  const stage = document.getElementById('stage');
+  // how it works: the section pins under the header and scrolling plays the
+  // four scenes, forward on the way down and backward on the way up.
+  // Reduced motion and very short windows get a plain list to tap through.
+  const how = document.getElementById('how');
+  const track = how.querySelector('.track'), pin = how.querySelector('.pin');
+  const stage = document.getElementById('stage'), stageName = document.getElementById('stageName');
   const scenes = [...stage.querySelectorAll('.scene')];
   const pips = [...stage.querySelectorAll('.pips i')];
   const steps = [...document.querySelectorAll('#steps button')];
-  let at = 0, stepTimer, picked = false;
-  const go = (n) => {
-    at = n;
+  const N = scenes.length;
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let step = -1, clips = [], target = 0, pos = 0, frame = 0;
+
+  const setStep = (n) => {
+    if (n === step) return;
+    step = n;
     scenes.forEach((el, k) => { el.classList.toggle('on', k === n); el.classList.toggle('past', k < n); });
     pips.forEach((el, k) => el.classList.toggle('on', k === n));
     steps.forEach((el, k) => el.setAttribute('aria-current', k === n));
-    document.getElementById('stageName').textContent = steps[n].querySelector('b').textContent;
+    stageName.textContent = steps[n].querySelector('b').textContent;
   };
-  go(0);
-  steps.forEach((b, n) => b.addEventListener('click', () => { picked = true; clearInterval(stepTimer); go(n); }));
-  if (!still) new IntersectionObserver(([e]) => {
-    clearInterval(stepTimer);
-    if (e.isIntersecting && !picked) { go(at); stepTimer = setInterval(() => go((at + 1) % 4), 5500); }
-  }, { threshold: 0.35 }).observe(stage);
+
+  // pos counts steps: 1.5 is halfway through step two
+  const render = () => {
+    setStep(Math.min(N - 1, Math.max(0, Math.floor(pos))));
+    clips.forEach(({ anims, end }, k) => {
+      // step one starts playing just before the section pins
+      const t = k ? pos - k : (pos + 0.6) / 1.6;
+      anims.forEach((a) => { a.currentTime = clamp(t / 0.8) * end; });
+      pips[k].style.setProperty('--p', clamp(pos - k) * 100 + '%');
+    });
+  };
+  const span = () => track.offsetHeight - pin.offsetHeight;
+  const pinTop = () => parseFloat(getComputedStyle(pin).top);
+  const read = () => { target = (pinTop() - track.getBoundingClientRect().top) / span() * N; };
+  const ease = () => {
+    const gap = target - pos;
+    pos = Math.abs(gap) < 0.002 ? target : pos + gap * 0.2; // smooths out mouse wheel jumps
+    render();
+    frame = pos === target ? 0 : requestAnimationFrame(ease);
+  };
+  const onScrub = () => { read(); if (!frame) frame = requestAnimationFrame(ease); };
+
+  // shrink the scenes to fit when the window is short
+  const fit = () => {
+    stage.style.setProperty('--z', 1);
+    const cs = getComputedStyle(scenes[0]);
+    const room = scenes[0].clientHeight - parseFloat(cs.paddingTop) * 2;
+    const need = Math.max(...scenes.map((el) => [...el.children].reduce((h, c) => h + c.offsetHeight, 0) + parseFloat(cs.rowGap) * (el.children.length - 1)));
+    stage.style.setProperty('--z', Math.min(1, room / need));
+  };
+
+  const roomy = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 861px) and (min-height: 600px), (prefers-reduced-motion: no-preference) and (max-width: 860px) and (min-height: 500px)');
+  const setMode = () => {
+    const on = roomy.matches;
+    how.classList.toggle('scrub', on);
+    removeEventListener('scroll', onScrub);
+    clips = [];
+    if (on) {
+      clips = scenes.map((el) => {
+        const anims = el.getAnimations({ subtree: true }).filter((a) => a instanceof CSSAnimation);
+        anims.forEach((a) => a.pause());
+        return { anims, end: Math.max(...anims.map((a) => a.effect.getComputedTiming().endTime)) };
+      });
+      read(); pos = target; render();
+      addEventListener('scroll', onScrub, { passive: true });
+    }
+    fit();
+  };
+  setStep(0);
+  setMode();
+  roomy.addEventListener('change', setMode);
+  addEventListener('resize', () => { fit(); if (clips.length) onScrub(); });
+  document.fonts.ready.then(fit);
+  steps.forEach((b, n) => b.addEventListener('click', () => {
+    if (!clips.length) return setStep(n);
+    // land where this step has finished playing
+    const top = track.getBoundingClientRect().top + scrollY - pinTop();
+    scrollTo({ top: top + span() * (n + 0.85) / N });
+  }));
 
   // google: the listing fills in once, the first time it's seen
   const g = document.getElementById('gmock'), gEnd = document.getElementById('gEnd');
